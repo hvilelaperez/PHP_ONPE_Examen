@@ -1,0 +1,22 @@
+Options +FollowSymlinks
+RewriteEngine on
+
+RewriteRule ^index\.html$ index.php [NC]
+RewriteRule ^Resumen-General-OTROS\.html$ resumen-general-otros.php [NC]
+#Presentacion de resultados
+RewriteRule ^Resultados-Ubigeo\.html$ resultados-ubigeo.php [NC]
+RewriteRule ^Resultados-General-OTROS\.html$ resultados-general-otros.php?tipoElec=$1&tipoProc=$2 [NC]
+RewriteRule ^Resultados-Ubigeo-Provincial-OTROS\.html$ resultados-ubigeo-otros.php?tipoElec=$1&tipoProc=$2 [NC]
+RewriteRule ^Resultados-Colegio-OTROS\.html$ resultados-colegio-otros.php?tipoElec=$1&tipoProc=$2 [NC]
+RewriteRule ^Resultados-Candidato-OTROS\.html$ resultados-candidato-otros.php [NC]
+RewriteRule ^Resultado-Ubigeo-Nombre\.html$ resultados-ubigeo-nombre.php [NC]
+RewriteRule ^Actas-por-Ubigeo-OTROS\.html$ actas-ubigeo-otros.php [NC]
+RewriteRule ^Actas-por-numero-OTROS\.html$ actas-numero-otros.php?tipoProc=$1 [NC]
+RewriteRule ^Participacion-ciudadana-OTROS-(.*)-(.*)-(.*)\.html$ participacion-ciudadana-otros.php?tipoCobertura=$1&ubigeo=$2&pantalla=$3 [NC]
+RewriteRule ^imagen\.jpg$ grafico.php [NC]
+#medio
+RewriteRule ^graficoBarraResultado-otros\.jpg$ graficoBarraResultado-otros.php [NC]
+RewriteRule ^graficoBarraCandidato-otros\.jpg$ graficoBarraCandidato-otros.php [NC]
+#fin
+RewriteRule ^resoluciones\.html$ resoluciones.php [NC]
+RewriteRule ^info\.html$ info.php [NC]

@@ -1,0 +1,18 @@
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, dl, dt, dd, ol, ul, li, fieldset, form,  legend, table, caption, tbody, tfoot, thead, tr, th, td, center, u, b, i {
+	margin: 0;
+	/*margin-top:3px;*/
+	padding: 0;
+	border: 0;
+	outline: 0;
+	font-weight:400;
+	font-style: normal;
+	vertical-align: baseline
+}
+body {
+}
+:focus {
+	outline: 0
+}
+ul {
+	list-style:none;
+}

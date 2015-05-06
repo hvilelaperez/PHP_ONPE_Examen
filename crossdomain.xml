@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<cross-domain-policy>
+	<site-control permitted-cross-domain-policies="by-content-type"/>
+	<allow-access-from domain="*" />
+	<allow-access-from domain="192.168.48.46:8080" />
+</cross-domain-policy> 

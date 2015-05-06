@@ -1,0 +1,644 @@
+.titulorojo{
+	width:100%;
+	text-align:center;
+	color:#791010;
+	font-weight:bold;
+	margin-top:10px;
+	font-size:18px;
+	margin-bottom:3px;
+}
+.tabla-resultados{
+	border-collapse: collapse;
+	margin-bottom:10px;
+	
+}
+.titulo-tablaresultados{
+	background-color: #2F4E72;
+    background-image: url("../imgs/fdoAzul.jpg");
+    background-position: center top;
+    background-repeat: repeat-x;
+    border: 1px solid #1A3452;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 #000000;
+	padding-top:10px;
+	padding-bottom:10px;
+	padding-left:15px;
+	font-size:14px;
+}
+.subtitulo-tablaresultados{
+	margin-top:3px;
+	background:#a6badc;
+	font-size:14px;
+	color:#0d3055;
+	padding-top:10px;
+	padding-bottom:10px;
+	text-align:center;
+	font-weight:bold;
+	border:1px solid #474747;
+	
+}
+.td-tablaresultados-iz{
+	width:50%;
+	background:#e7ecf2;
+	padding-top:10pX;
+	padding-bottom:10px;
+	border:1px solid #474747;
+	text-align:center;
+	padding-right:10px;
+	color:#0d3055;
+	font-size: 13px;
+	font-weight:bold;
+	
+}
+.td-tablaresultados-de{
+	padding-top:10pX;
+	padding-bottom:10px;
+	border:1px solid #474747;
+	text-align:center;
+	font-weight:bold;
+	color:#000;
+	font-size: 13px;
+}
+.text-center{
+	text-align:center;
+}
+
+.wrap_menu{
+  width:100%;
+  padding-bottom:50px;
+  float:left;
+  background:#FFF;
+}
+
+.wrap_footer
+{
+float:left;
+}
+
+.contCentroInteriores
+{
+width:100%;
+float:left;
+}
+
+.titlemenu
+{
+	width:100%;
+	color:#791010;
+	font-weight:bold;
+	margin-top:10px;
+	margin-bottom:3px;
+	font-size:18px;
+    text-align:left;
+	padding-left:20px;
+}
+
+.td-subinterio-Tb {
+    background: none repeat scroll 0 0 #a6badc;
+    border-right: 1px solid #ffffff;
+	border-spacing:0px;
+    color: #0D3055;
+    font: bold 12px Arial;
+    height: 35px;
+    padding: 6px;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+	font-weight:bold;
+}
+
+.td-interio-left-min {
+    background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
+    border-color: #CCCCCC #a6badc #a6badc;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:left;
+    vertical-align: middle;
+}
+
+.paginador-n2{
+	padding:3px 7px;
+	border:solid #333333 1px;
+	color:#1f1f1f;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:14px;
+	font-weight:bold;
+	margin-left:3px;
+	margin-right:3px;
+	text-decoration:none;
+	float:left;
+	margin-bottom:10px;
+	
+}
+.paginador-n1{
+	padding:3px 7px;
+	border:solid #666 1px;
+	color:#0D3055;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:14px;
+	margin-left:3px;
+	margin-right:3px;
+	text-decoration:none;
+	float:left;
+	margin-bottom:10px;
+	
+}
+
+.conte-paginador{
+	width:100%;
+	float:left;
+	padding-top:20px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	
+}
+.conte-pag{
+	width:600px;
+	float:left;
+}
+.paginador-txt{
+	font-weight:bold;
+	padding-right:20px;
+	float:left;
+}
+.sinimagen{
+	font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:center;
+    text-transform: uppercase;
+    vertical-align: middle;
+	background:fafafa;
+	border:1px solid #605a5a;
+	color:#605a5a;
+}
+.con-imagen {
+    border-color: #045ba0;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+	background:#dde6ef;
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:center;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.con-imagen2{
+	color: #000000;
+	height: 30px;
+	padding: 4px;
+	text-align: center;
+	text-transform: uppercase;
+	vertical-align: middle;
+	font-family: Arial;
+	font-size: 12px;
+	background-attachment: scroll;
+	background-color: transparent;
+	background-image: url(../imgs/img-fdo-Total.gif);
+	background-repeat: repeat-x;
+	background-position: 0 0;
+	border: 1px solid #666666;
+	}
+	/* mio */
+.wrap-tableul{
+	width:100%;
+	float:left;
+}
+.tablaul{
+	width:100%;
+	float:left;
+	list-style:none;
+	padding:0px;
+	margin:0px;
+}
+.title-tablaul {
+    background: none repeat scroll 0 0 #a6badc;
+    border-right: 1px solid #ffffff;
+	border-spacing:0px;
+    color: #0D3055;
+    font: bold 12px Arial;
+	padding:10px 0px;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+	font-weight:bold;
+}
+.tabla20{
+	width:20%;
+	float:left;
+}
+.tabla40{
+	width:39%;
+	float:left;
+}
+.td-tablaul{
+	width:20%;
+	float:left;
+	text-align:center;
+	border-right:1px solid #CCC;
+	border-bottom:1px solid #CCC;
+	color: #0D3055;
+    font: 12px Arial;
+	padding:10px 0px;
+}
+.td-tablaul2{
+	width:39%;
+	float:left;
+	text-align:center;
+	border-right:1px solid #CCC;
+	border-bottom:1px solid #CCC;
+	color: #0D3055;
+    font: 12px Arial;
+	padding:10px 0px;
+}
+.td-tablaul3{
+	width:20%;
+	float:left;
+	text-align:center;
+	border-right:0px none;
+	border-bottom:1px solid #CCC;
+	color: #0D3055;
+    font: 12px Arial;
+	padding:10px 0px;
+}
+.lihover-titulo{
+	width:100%;
+	float:left;
+	background:#a6badc;
+	border-bottom:2px solid #FFF;
+}
+.lihover{
+	width:100%;
+	background:#dde6ef;
+}
+.lihover:hover{
+	width:100%;
+	background:#ccc;
+}
+
+.td-tablaul li{
+	width:100%;
+	float:left;
+	background:#dde6ef;
+}
+.td-tablaul li:hover{
+	background:#F00;
+}
+.c-textos{
+	border:1px solid #605a5a;
+	color:#000000;
+	font: 12px Arial;
+}
+.leyenda-actas{
+	width:250px;
+	border:1px solid #605a5a;
+	border-collapse: collapse;
+	margin-top:10px;
+}
+.leyenda-actas td{
+	border:1px solid #605a5a;
+}
+.contenedor-chico {
+    border: 1px solid #1657AE;
+    border-radius: 5px 5px 5px 5px;
+    color: #000000;
+    margin: 10px auto;
+    padding: 10px;
+    width: 410px;
+}
+.td-tablaresultados-de2{
+	background:#e7ecf2;
+	padding-top:10pX;
+	padding-bottom:10px;
+	border:1px solid #474747;
+	text-align:center;
+	font-weight:bold;
+	color:#000;
+	font-size: 13px;
+	text-transform:uppercase;
+}
+.td-tablaresultados-de3{
+	background:#e7ecf2;
+	padding-top:10pX;
+	padding-bottom:10px;
+	border:1px solid #474747;
+	text-align:left;
+	font-weight:bold;
+	color:#000;
+	font-size: 13px;
+}
+
+.contenedor-chico {
+    border: 1px solid #1657AE;
+    border-radius: 5px 5px 5px 5px;
+    color: #000000;
+    margin: 10px auto;
+    padding: 10px;
+    width: 90%;
+}
+.btn_textcenter
+{
+	text-align:center;
+}
+.tabs{
+	float:left;
+	height:25px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:14px;
+	line-height:25px;
+	font-weight:bold;
+	text-decoration:none;
+	background:#446995;
+	-webkit-border-radius: 5px 5px 0px 0px;
+	-moz-border-radius: 5px 5px 0px 0px;
+	border-radius: 5px 5px 0px 0px;
+	color:#FFF;
+	padding:0px 10px;
+	margin-right:10px;
+}
+
+.td-subinterio-Derecho {
+    background: none repeat scroll 0 0 #a6badc;
+    border-bottom: 1px solid #474747;
+    border-right: 1px solid #474747;
+    color: #0D3055;
+    font: bold 12px Arial;
+    height: 20px;
+    padding: 6px;
+    text-align: right;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.td-interio-Tb {
+    border-color: #474747;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:center;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.td-interio-Tb-Der{
+background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
+    border-color: #CCCCCC #a6badc #a6badc;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+    font: 12px Arial;
+	/* agregado */
+	font-weight:bold;
+	/* fin agregado*/
+    height: 30px;
+    padding: 4px;
+    text-align:right;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.td-interio-Tb-Der2{
+    border-color: #CCCCCC #a6badc #a6badc;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:right;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.td-tablaresultados-iz2{
+	width:50%;
+	background:#a6badc;
+	padding-top:10pX;
+	padding-bottom:10px;
+	border:1px solid #474747;
+	text-align:center;
+	padding-right:10px;
+	color:#0d3055;
+	font-size: 13px;
+	font-weight:bold;
+	
+}
+.td-interio-left {
+    background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
+    border-color: #CCCCCC #a6badc #a6badc;
+    border-style: solid;
+    border-width: 1px;
+    color: #0D3055;
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:left;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.td-interio-num {
+	background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
+	border-color: #CCCCCC #a6badc #a6badc;
+	border-style: solid;
+	border-width: 1px;
+	color: #000000;
+	height: 30px;
+	padding: 4px;
+	text-align: center;
+	text-transform: uppercase;
+	vertical-align: middle;
+	font-family: Arial;
+	font-size: 15px;
+	font-weight: bold;
+}
+.td-interioTotal{
+	color: #000000;
+	height: 30px;
+	padding: 4px;
+	text-align: center;
+	text-transform: uppercase;
+	vertical-align: middle;
+	font-family: Arial;
+	font-size: 16px;
+	font-weight: bold;
+	background-attachment: scroll;
+	background-color: transparent;
+	background-image: url(../imgs/img-fdo-Total.gif);
+	background-repeat: repeat-x;
+	background-position: 0 0;
+	border: 1px solid #666666;
+	}
+
+.td-interio-Tb-det {
+    color: #0D3055;
+    font: 12px Arial;
+    text-align:center;
+  
+}
+.link-pestana{
+	float:left;
+	height:31px;
+	line-height:31px;
+	background: url("../imgs/fdoAzul.jpg") repeat-x  #2F4E72;
+	padding:0px 15px;
+	font-size:14px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	color:#FFF;
+	text-decoration:none;
+	margin-right:20px;
+	font-weight:bold;
+}
+.link-pestana:hover{
+	float:left;
+	height:31px;
+	line-height:31px;
+	background: url("../imgs/fdoAzul.jpg") repeat-x  #2F4E72;
+	padding:0px 15px;
+	font-size:14px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	text-decoration:none;
+	margin-right:20px;
+	font-weight:bold;
+	color:#791010;
+}	
+
+.contenedor-chico2{
+	width:90%;
+	margin:10px auto;
+	padding:10px;
+	border: 1px solid #1657ae;
+	border-radius: 5px 5px 5px 5px;
+	font-size:14px;
+	text-align:center;
+	color:#000000;
+}
+.tablasino{
+	width:50px;
+	margin:0px;
+	padding:0px;
+	vertical-align:central;
+}
+.linea-sino{
+	border-bottom:1px solid #0D3055;
+}
+.tablasino2{
+	width:120px;
+	float:left;
+	margin:0px;
+	padding:0px;
+	vertical-align:central;
+	font-size:12px;
+	margin-left:15px;
+	font-weight:bold;
+}
+.contenedor-chico3{
+	width:90%;
+	margin:10px auto;
+}
+.c-gris {
+    background: none repeat scroll 0 0 #F7F7F7;
+    border: 1px solid #605A5A;
+    height: 20px;
+    overflow: hidden;
+    width: 20px;
+}
+.c-celeste {
+    background: none repeat scroll 0 0 #DDE6EF;
+    border: 1px solid #605A5A;
+    height: 20px;
+    overflow: hidden;
+    width: 20px;
+}
+.c-amarillo {
+    background: none repeat scroll 0 0 #FFC64F;
+    border: 1px solid #605A5A;
+    height: 20px;
+    overflow: hidden;
+    width: 20px;
+}
+.sinprocesar{
+    font: 12px Arial;
+    height: 30px;
+    padding: 4px;
+    text-align:center;
+    text-transform: uppercase;
+    vertical-align: middle;
+	background:#FFC64F;
+	border:1px solid #045ba0;
+	color:#045ba0;
+}
+.td-interioTotal2{
+	width:100%;
+	color: #000000;
+	padding: 8px 4px;
+	text-align: center;
+	text-transform: uppercase;
+	vertical-align: middle;
+	font-family: Arial;
+	font-size: 16px;
+	font-weight: bold;
+	background-attachment: scroll;
+	background-color: transparent;
+	background-image: url(../imgs/img-fdo-Total.gif);
+	background-repeat: repeat-x;
+	background-position: 0 0;
+	border: 1px solid #666666;
+	}
+.scrollh_tabla
+{
+	width:100%;
+	overflow-x:auto;
+}
+.button10
+{
+	margin-bottom:10px;
+}
+.top_pie
+{
+	padding-top:10px;
+}
+.txt-left{
+	text-align:left;
+}
+.padding-left20{
+	padding-left:20px;
+}
+.padding-left60{
+	padding-left:60px;
+}
+.padding-left80{
+	padding-left:80px;
+}
+.titulo-secmenu{
+	width:100%;
+	background-image: -webkit-gradient(linear, left top, left bottom, from( #fff /*{a-bhover-background-start}*/), to( #9bb2cd /*{a-bhover-background-end}*/)); /* Saf4+, Chrome */
+	background-image: -webkit-linear-gradient(top, #fff /*{a-bhover-background-start}*/, #9bb2cd /*{a-bhover-background-end}*/); /* Chrome 10+, Saf5.1+ */
+	background-image:    -moz-linear-gradient(top, #fff /*{a-bhover-background-start}*/, #9bb2cd /*{a-bhover-background-end}*/); /* FF3.6 */
+	background-image:     -ms-linear-gradient(top, #fff /*{a-bhover-background-start}*/, #9bb2cd /*{a-bhover-background-end}*/); /* IE10 */
+	background-image:      -o-linear-gradient(top, #fff /*{a-bhover-background-start}*/, #9bb2cd /*{a-bhover-background-end}*/); /* Opera 11.10+ */
+	background-image:         linear-gradient(top, #fff /*{a-bhover-background-start}*/, #9bb2cd /*{a-bhover-background-end}*/);
+	
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorStr='#ffffff', EndColorStr='#9bb2cd');
+	
+	text-align:center;
+	font-size:24px;
+	color: #791010;
+	text-shadow: 1px 1px 0px #ffffff;
+	margin-top:50px;
+	margin-bottom:10px;
+	padding-top:7px;
+	padding-bottom:7px;
+	border: 1px solid #1A3452;
+}
