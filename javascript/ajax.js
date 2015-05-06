@@ -84,6 +84,7 @@ function getPageWeb(frm, clase, accion, div, params) {
                     }
                     eval(data.substr(4, fin_msj - 4));
                 } else {
+				    /*alert(data);*/
                     $("#" + div).html(data);
                 }
                 if (document.getElementById("DivCargando"))
