@@ -67,7 +67,7 @@ function Anterior() {
 	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
 	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
 	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn2']:checked").val());
+	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
 	
 	indiceBloque--;
   }
@@ -88,7 +88,7 @@ function Siguiente() {
 	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
 	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
 	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn2']:checked").val());
+	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
 	
     indiceBloque++;
 
@@ -97,18 +97,19 @@ function Siguiente() {
 
 function TerminarExamen() {
 
-	if (!ValidarIngresoRadioButton())
-	{ 	
-	   getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
-	  '&tipoProc=OTROS&NombreBoton=Anterior&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn2']:checked").val());
-	}
-	else
-	{  alert("Por favor responder las preguntas en la pantalla.");
-	}
+  if (!ValidarIngresoRadioButton())
+  {
+	alert("Por favor responder las preguntas en la pantalla.");
+	return;
+  }
+
+   getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+
 }
 
 function ValidarIngresoRadioButton()
@@ -125,23 +126,31 @@ function ValidarIngresoRadioButton()
 		if (radios2[i].checked)  checked2 = 'checked';
 	}
 	
-	
-	var radios3 = $(".msg_radio3");
-	var checked3 = '';
-	for (var i = 0; i < radios3.length; i++) {
-		if (radios3[i].checked)  checked3 = 'checked';
+	if (indiceBloque!=13)
+	{
+		var radios3 = $(".msg_radio3");
+		var checked3 = '';
+		for (var i = 0; i < radios3.length; i++) {
+			if (radios3[i].checked)  checked3 = 'checked';
+		}
+		
+		var radios4 = $(".msg_radio4");
+		var checked4 = '';
+		for (var i = 0; i < radios4.length; i++) {
+			if (radios4[i].checked)  checked4 = 'checked';
+		}
+		if ((checked1!='') && (checked2!='') && (checked3!='') && (checked4!=''))
+			return true;
+		else
+			return false;
 	}
-	
-	var radios4 = $(".msg_radio4");
-	var checked4 = '';
-	for (var i = 0; i < radios4.length; i++) {
-		if (radios4[i].checked)  checked4 = 'checked';
-	}
-
-	if ((checked1!='') && (checked2!='') && (checked3!='') && (checked4!=''))
-		return true;
 	else
-	    return false;
+	{
+		if ((checked1!='') && (checked2!=''))
+			return true;
+		else
+			return false;
+	}
 	
 
 }

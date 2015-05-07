@@ -131,8 +131,17 @@ function printDiv() {
     if (document.getElementById("divRegresar"))
         document.getElementById("divRegresar").style.display = "none";
 
-    var printContents = document.getElementById('imprimelo').innerHTML + document.getElementById('imprimelo2').innerHTML + document.getElementById("imprimelo3").innerHTML;
+	var printContents = "";
+		
+    if (document.getElementById("imprimelo"))
+        printContents += document.getElementById("imprimelo").innerHTML;
 
+    if (document.getElementById("imprimelo2"))
+        printContents += document.getElementById("imprimelo2").innerHTML;
+
+    if (document.getElementById("imprimelo3"))
+        printContents += document.getElementById("imprimelo3").innerHTML;		
+	
     if (document.getElementById("imprimelo4"))
         printContents += document.getElementById("imprimelo4").innerHTML;
 
@@ -237,4 +246,9 @@ function printDiv() {
 		
 	
 
+}
+
+function MostrarPantalla(id) {
+	if (id=="regeotro")
+		getPageWeb ( '', 'ExamenPostulante', 'getReporteNotasExamen', 'dvDetallePrincipal', '&tipoProc=OTROS');
 }

@@ -5,12 +5,16 @@ class UsuarioSistema extends core {
 
 	public function Loguear($params) {
 		
-		if ($this->ValidarFechaHoraCierreExamen()) return;
+		if ($params["dni"] == "adm")
+			$sql = "SELECT * 
+			FROM Usuario_Sistema U
+			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+		else 
+			$sql = "SELECT * 
+			FROM Usuario_Sistema U
+			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
+			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
 		
-        $sql = "SELECT * 
-		FROM Usuario_Sistema U
-		INNER JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
-		WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
 		$rsUsuario = $this->getDb()->Execute($sql);
 
 		if ($rsUsuario->RecordCount()==0)
@@ -20,11 +24,24 @@ class UsuarioSistema extends core {
 			echo $retorna;
 			return;
 		}
-		
-/*Seccion cuando todo está conforme para realizar el flujo normal*/
+				
+		/*Seccion cuando todo está conforme para realizar el flujo normal*/
 		$usuario[ ] = $rsUsuario->fields;
 		$this->getSmarty()->assign("usuario_logueado", "S");
 		
+		
+		if ($usuario[0]["TIPOUSUARIO"] == 99) $this->LogueoAdministrador($params,$usuario);
+		elseif ($usuario[0]["TIPOUSUARIO"] == 1) $this->LogueoPostulante($params,$usuario);
+
+    }
+	
+	public function LogueoAdministrador($params,$usuario) {
+		$retorna = $this->getSmarty()->fetch( "pantalla_principal_html.tpl", $cache_id );
+		echo $retorna;
+	}
+	
+	public function LogueoPostulante($params,$usuario) {
+		if ($this->ValidarFechaHoraCierreExamen()) return;
 		if ($this->ValidarPostulanteTerminoExamen($usuario[0]["IDUSUARIO"])) return;
 		
 		//validar si ya existe un orden para el postulante ingresado
@@ -54,8 +71,8 @@ class UsuarioSistema extends core {
 				$resultNuevoOrden[ ] = $rsNuevoOrden->fields;
 				$rsNuevoOrden->MoveNext();
 
-					$sqlInsert = "INSERT INTO ExamenPostulante(idExaPos, idExaTipo, idPosReg, idPreReg, OrdenPregunta, idOpcReg) 
-								VALUES(".$resultNuevoOrden[$indiceNuevoOrden]['IDEXAPOS'].", ".$resultNuevoOrden[$indiceNuevoOrden]['IDEXATIPO'].", ".$resultNuevoOrden[$indiceNuevoOrden]['IDPOSREG'].", ".$resultNuevoOrden[$indiceNuevoOrden]['IDPREREG'].", ".($indiceNuevoOrden+1).", ".$resultNuevoOrden[$indiceNuevoOrden]['IDOPCREG'].")";
+					$sqlInsert = "INSERT INTO ExamenPostulante(idExaTipo, idPosReg, idPreReg, OrdenPregunta, idOpcReg) 
+								VALUES(".$resultNuevoOrden[$indiceNuevoOrden]['IDEXATIPO'].", ".$resultNuevoOrden[$indiceNuevoOrden]['IDPOSREG'].", ".$resultNuevoOrden[$indiceNuevoOrden]['IDPREREG'].", ".($indiceNuevoOrden+1).", ".$resultNuevoOrden[$indiceNuevoOrden]['IDOPCREG'].")";
 
 					$this->getDb()->Execute($sqlInsert);
 
@@ -98,8 +115,7 @@ class UsuarioSistema extends core {
 		$this->getSmarty()->assign( "lista_examen_postulante", $resultExamenPostulante);	
 		$retorna = $this->getSmarty()->fetch( "OTROS/examen_postulante.tpl", $cache_id );
 		echo $retorna;
-
-    }
+	}
 	
 	public function ValidarFechaHoraCierreExamen() {
 		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));

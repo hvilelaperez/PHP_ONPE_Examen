@@ -5,15 +5,19 @@
     </div>
         <div class="contenido">
         <div class="contCentroInteriores" >
-            <div class="contPrincipal" id="imprimelo"> 
+            <div class="contPrincipal"> 
                 {include file="include_html_fecha.tpl"} 
                 <div style="clear:both"></div>
                 <div class="contTitElecc">
 					<div id="dvDetalle">
-						DNI: <input id="txtDni" type=text value="90807060">
-						Contraseña: <input id="txtContrasena" type="text" value="123456">
-						CUP: <input id="txtCup" type="text" value="90807060">
+						DNI: <input id="txtDni" type=text value="">
+						Contraseña: <input id="txtContrasena" type="password" value="">
+						CUP: <input id="txtCup" type="text" value="">
 						<input type="button" value="Ingresar" onclick="Loguear()">
+						<br><br>
+						<div class="TextoInfoExamen">
+							<input type="button" value="Verificar Información previa al Examen" onclick="javascript:popUp2 ( 'infoexamen.html' )" >
+						<div>
 					</div>
 				</div>
                     <div class="datosOnpe">Copyright © Oficina Nacional de Procesos Electorales - ONPE<br />
@@ -21,8 +25,6 @@
                         Horario de atención: Lunes a Viernes de 08:30 - 16:30 h </div>
                 </div>
             </div>
-            <div id="imprimelo2"></div>
-            <div id="imprimelo3"></div>            
             <div style="clear:both"></div>
         </div>
     </div>
