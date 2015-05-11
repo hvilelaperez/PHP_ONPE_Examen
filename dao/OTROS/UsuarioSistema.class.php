@@ -17,13 +17,13 @@ class UsuarioSistema extends core {
 		
 		$rsUsuario = $this->getDb()->Execute($sql);
 
-		if ($rsUsuario->RecordCount()==0)
+		/*if ($rsUsuario->RecordCount()==0)
 		{
 			$this->getSmarty()->assign("usuario_logueado", "N");
 			$retorna = $this->getSmarty()->fetch( "OTROS/examen_postulante.tpl", $cache_id );
 			echo $retorna;
 			return;
-		}
+		}*/
 				
 		/*Seccion cuando todo está conforme para realizar el flujo normal*/
 		$usuario[ ] = $rsUsuario->fields;
@@ -177,19 +177,38 @@ class UsuarioSistema extends core {
 	
 	
 	public function ValidarLogin($params) {
+
+		if ($params["dni"] == "adm")
+			$sql = "SELECT * 
+			FROM Usuario_Sistema U
+			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+		else 
+			$sql = "SELECT * 
+			FROM Usuario_Sistema U
+			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
+			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+			
+		
+		$rsUsuario = $this->getDb()->Execute($sql);
+		$usuario[] = $rsUsuario->fields;
+
+		if ($rsUsuario->RecordCount()==0)
+		{
+			$usuario_logueado = "N";
+			echo "usuariologueado_".$usuario_logueado;
+			return;
+		}
+
 		//ValidarFechaHoraCierreExamen
 		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
 		$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
-
 
 		if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
 		{
 			$examen_cerrado = "S";
 			echo "examencerrado_".$examen_cerrado;
-			//echo json_encode($examen_cerrado);
 			return;
 		}
-		
 		
 		//ValidarExamenIniciado
 		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
@@ -199,7 +218,6 @@ class UsuarioSistema extends core {
 		{
 			$examen_iniciado = "N";
 			echo "exameniniciado_".$examen_iniciado;
-			//echo json_encode($examen_iniciado);
 			return;
 		}
 		
@@ -207,8 +225,7 @@ class UsuarioSistema extends core {
 		$sqlValidarPostulanteTermino = "SELECT *  
 									  FROM Postulante P 
 									  INNER JOIN USUARIO_SISTEMA U ON U.IdUsuario = P.IdUsuario
-									  WHERE P.CIERREEXAMEN=1 AND P.IDUSUARIO = ".$usuario;
-			
+									  WHERE P.CIERREEXAMEN=1 AND P.IDUSUARIO = ".$usuario[0]["IDUSUARIO"];
 
 		$rsValidarPostulanteTermino = $this->getDb()->Execute($sqlValidarPostulanteTermino);
 		
@@ -216,7 +233,6 @@ class UsuarioSistema extends core {
 		{
 			$usuario_termino_examen = "S";
 			echo "usuarioterminoexamen_".$usuario_termino_examen;
-			//echo json_encode($usuario_termino_examen);
 			return;
 		}
 		

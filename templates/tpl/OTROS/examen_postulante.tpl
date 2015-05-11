@@ -92,17 +92,6 @@ El examen no ha iniciado.
 var indiceBloque = {$bloquepregunta};
 //var tiempoRestante = 300000; //{$tiemporestante*1000};
 
-/*setTimeout(
-	function()
-	{ 
-		getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
-		  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-		  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-		  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-		  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-		  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
-	}
-, tiempoRestante);*/
 
 function Anterior() {
 

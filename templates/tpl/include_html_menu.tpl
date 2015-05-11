@@ -6,6 +6,7 @@
 					<ul id="ulOTROS">
 						<li class="lineas"><a class="linkBlanco" id="regeotro" href="#">Reporte de notas</a></li>
 						<li class="lineas"><a class="linkBlanco" id="resabogen" href="#">Registro de Preguntas</a></li>
+						<li class="lineas"><a class="linkBlanco" id="actubiem" href="#">Registro de Respuestas</a></li>
 					</ul>
 				</li>
 			</li>

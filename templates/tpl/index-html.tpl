@@ -12,9 +12,9 @@
 					<div id="dvDetalle">
 						{*if $examen_iniciado eq "S"*}
 							<div id="dvLogueo">
-								DNI: <input id="txtDni" type=text value="90807060">
-								Contraseña: <input id="txtContrasena" type="password" value="123456">
-								CUP: <input id="txtCup" type="text" value="90807060">
+								DNI: <input id="txtDni" type=text value="adm">
+								Contraseña: <input id="txtContrasena" type="password" value="1">
+								CUP: <input id="txtCup" type="text" value="">
 								<input type="button" value="Ingresar" onclick="Loguear()">
 								<br>
 								<a id="mensaje"></a>
@@ -77,7 +77,12 @@ $.ajax({
             cache: false,
             data: 	datax,
             success: function(data, textStatus) {
-                if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
+			
+                if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
+				{
+					alert("Datos de usuario no válido");return;
+				}
+				else if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
 				{
 					alert("El examen se encuentra cerrado");return;
 				}

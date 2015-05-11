@@ -251,7 +251,9 @@ function printDiv() {
 function MostrarPantalla(id) {
 	if (id=="regeotro")
 		getPageWeb ( '', 'ExamenPostulante', 'getReporteNotasExamen', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera&estado=');
-	if (id=="resabogen")
-		getPageWeb ( '', 'Preguntas', 'getPreguntas', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera&estado=');
+	else if (id=="resabogen")
+		getPageWeb ( '', 'Preguntas', 'getPreguntas', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera');
+	else if (id=="actubiem")
+		getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPregunta', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera');
 	
 }
