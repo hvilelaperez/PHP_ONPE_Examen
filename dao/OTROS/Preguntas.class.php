@@ -3,132 +3,110 @@ require_once 'resumen_detalle_otros.class.php';
 
 class Preguntas extends core {
 
-    public function getResumenRev($tipElec = '') {
-        $sql = "SELECT * FROM RESUMEN_OTROS";
-        
+	public function getPreguntas($params) {
 
-        $rs = $this->getDb()->Execute($sql);
-				$objResumen = new resumen_detalle_otros();
-        $objResumenDetalle_Otros = new resumen_detalle_otros();
-		
-        if (!$rs->EOF) {
-            $otros_tot_asignadas = @($rs->fields['OTROS_ASIGNADAS']);
-			$this->getSmarty()->assign("_otros_asignadas", number_format($otros_tot_asignadas));
-			
-            #actas sin observacion
-            $otros_total_sin_observacion = @($rs->fields['OTROS_SINOBS']);
-            $this->getSmarty()->assign("_otros_sin_observadas", number_format($otros_total_sin_observacion));
-
-								if ( $otros_tot_asignadas == 0) {
-									$this->getSmarty()->assign("_otros_por_sin_observadas",number_format(round(0.00,2),2));
-								}
-								else
-								{
-									$this->getSmarty()->assign("_otros_por_sin_observadas", number_format(round(($otros_total_sin_observacion / $otros_tot_asignadas) * 100, 2), 2));
-								 }
-								
-								if ( $otros_tot_asignadas == 0) {
-									$objResumenDetalle_Otros->setPorcContabilizado(number_format(round(0.00,2),2));
-								}
-								 else
-								{
-									$objResumenDetalle_Otros->setPorcContabilizado(number_format(round(($otros_total_sin_observacion / $otros_tot_asignadas) * 100, 2), 2));
-								}
-
-            $otros_tot_procesadas = @($rs->fields['OTROS_PROCESADAS']);
-            $this->getSmarty()->assign("_otros_procesadas", number_format($otros_tot_procesadas));
-            #total_pendientes
-            $otros_total_pendientes = @($rs->fields['OTROS_PENDIENTES']);
-            $this->getSmarty()->assign("_otros_pendientes", number_format($otros_total_pendientes));
-            $objResumenDetalle_Otros->setAsignadas($otros_tot_asignadas);
-			
-            $objResumenDetalle_Otros->setSinobs($otros_total_sin_observacion);
-			#total procesadas
-            $otros_total_procesadas = @($rs->fields['OTROS_PROCESADAS']);
-			
-            $objResumenDetalle_Otros->setProcesadas($otros_total_procesadas);
-			$objResumenDetalle_Otros->setPendientes($otros_total_pendientes);
-			
-            #Total de habiles
-            $otros_totHabiles = @($rs->fields['OTROS_HABILES']);
-			$objResumenDetalle_Otros->setHabiles($otros_totHabiles);
-			#Total Votaron
-            $otros_totVotaron = @($rs->fields['OTROS_VOTARON']);
-			$objResumenDetalle_Otros->setVotaron($otros_totVotaron);
-			
-			$this->getSmarty()->assign("_otros_habiles", number_format($objResumenDetalle_Otros->getHabiles()));
-			$this->getSmarty()->assign("_otros_votaron", number_format($objResumenDetalle_Otros->getVotaron()));
-			$this->getSmarty()->assign("_otros_porc_participacion_ciudadana", $objResumenDetalle_Otros->getPorcPartCiud());
-			$this->getSmarty()->assign("_otros_porc_ausentismo_", $objResumenDetalle_Otros->getPorcAusentismo());
-			
-			$sql = "SELECT * FROM RESUMEN_OTROS_TOTAL";
-			$rsParticipacionOtrosTotal = $this->getDb()->Execute($sql);
-			
-            #Total de habiles
-            $totHabiles = @($rsParticipacionOtrosTotal->fields['TOT_ELECTORES_HABILES']);
-            $objResumen->setHabiles($totHabiles);
-            #Total Votaron
-            $totVotaron = @($rsParticipacionOtrosTotal->fields['TOT_CIUDADANOS_VOTARON']);
-            $objResumen->setVotaron($totVotaron);
-            
-        }
-        unset($rs);
-					
-        $sql = "SELECT A1.ACTAS_COMPUTADAS,
-                       A1.PORC AS PORC_COMPU,
-                       A2.ACTAS_OBSERVADAS,
-                       A2.PORC As PORC_OBSER
-               FROM (SELECT SUM(DU.CONT_NORMAL + DU.IMPUGNADA + DU.CONT_ANULADA +
-                    DU.MESAS_NO_INST) AS ACTAS_COMPUTADAS,
-                    SUM(MESAS_HABILES) AS MESAS_HABILES,
-                    TO_CHAR(ROUND((SUM(DU.CONT_NORMAL + DU.IMPUGNADA +
-                                  DU.CONT_ANULADA + DU.MESAS_NO_INST) /
-                             SUM(MESAS_HABILES)) * 100, 2),'999.99') AS PORC
-                FROM DETALLE_UBIGEO_OTROS DU WHERE TELECCION='%s') A1,
-                (SELECT SUM(DU.ERROR_MAT + DU.ILEGIBLE + DU.Otras_Obs + DU.Sin_Datos + DU.INCOMPLETA + DU.SIN_FIRMA +  DU.IMPUGNADA +  DU.SOL_NULIDAD  +  DU.EXTRAVIADA ) AS ACTAS_OBSERVADAS,
-               SUM(MESAS_HABILES) AS MESAS_HABILES,
-               TO_CHAR(ROUND((SUM(DU.ERROR_MAT + DU.ILEGIBLE + DU.Otras_Obs + DU.Sin_Datos + DU.INCOMPLETA + DU.SIN_FIRMA + DU.IMPUGNADA +  DU.SOL_NULIDAD +  DU.EXTRAVIADA ) /
-                             SUM(MESAS_HABILES)) * 100, 2),'999.99') AS PORC
-          FROM DETALLE_UBIGEO_OTROS DU WHERE DU.TELECCION = '%s') A2";
-
-		$filElec = "O";
-		$sqlPV = sprintf($sql,$filElec,$filElec);
-		$rs = $this->getDb()->Execute($sqlPV);
-		if (!$rs->EOF) {
-            $objResumenDetalle_Otros->setComputadas($rs->fields['ACTAS_COMPUTADAS']);
-			$objResumenDetalle_Otros->setObservadas($rs->fields['ACTAS_OBSERVADAS']);
-			
-        }
-		unset($rs);
-		
-        
-        #smarty
-        /* Se aplica number_format en esta parte debido hay que especificarlo explicitamente al smarty */
-		$this->getSmarty()->assign("_otros_observadas", number_format($objResumenDetalle_Otros->getObservadas()));
-		$this->getSmarty()->assign("_otros_por_procesadas", $objResumenDetalle_Otros->getPorcProcesado());
-		$this->getSmarty()->assign("_otros_por_pendiente", number_format($objResumenDetalle_Otros->getPorcPendiente(), 2));
-        $this->getSmarty()->assign("_habiles", number_format($objResumen->getHabiles()));
-        $this->getSmarty()->assign("_votaron", number_format($objResumen->getVotaron()));
-        $this->getSmarty()->assign("_porc_participacion_ciudadana", $objResumen->getPorcPartCiud());
-        $this->getSmarty()->assign("_porc_ausentismo_", $objResumen->getPorcAusentismo());
-        
-		$this->getSmarty()->assign("_otros_por_observadas", $objResumenDetalle_Otros->getPrcobs());
-
-        
-        return $objResumen;
-    }
+		$objUsuarioSistema = new UsuarioSistema();
+		if ($objUsuarioSistema->ValidarFechaHoraCierreExamen()) return;
 	
-	public function getResumenRegPreVice($tipElec = '') {
-		$_result = array( );
-		$sql = "SELECT TDESC_REGION, OTROS_ASIGNADAS AS ASIGNADAS, 
-				OTROS_SINOBS AS SINOBS, OTROS_PROCESADAS AS PROCESADAS, OTROS_PENDIENTES AS PENDIENTES 
-				FROM RESUMEN_OTROS";
-		$rs = $this->getDb()->Execute($sql);
-		while (!$rs->EOF) {
-			$_result[ ] = $rs->fields;
-            $rs->MoveNext();
+		$NombreBoton = $params["NombreBoton"];
+		$hdnBloquePregunta = $params["hdnBloquePregunta"];
+		$hdnPos = $params["hdnPos"];
+		$hdnPreg1 = $params["hdnPreg1"];
+		$hdnPreg2 = $params["hdnPreg2"];
+		$hdnPreg3 = $params["hdnPreg3"];
+		$hdnPreg4 = $params["hdnPreg4"];
+		$rbtn1 = $params["rbtn1"];
+		$rbtn2 = $params["rbtn2"];
+		$rbtn3 = $params["rbtn3"];
+		$rbtn4 = $params["rbtn4"];
+		$sqlUpdate = "UPDATE ExamenPostulante SET idOpcReg = ".$rbtn1." WHERE idPosReg = ".$hdnPos." AND idPreReg = ".$hdnPreg1;
+		$this->getDb()->Execute($sqlUpdate);
+		$sqlUpdate = "UPDATE ExamenPostulante SET idOpcReg = ".$rbtn2." WHERE idPosReg = ".$hdnPos." AND idPreReg = ".$hdnPreg2;
+		$this->getDb()->Execute($sqlUpdate);
+		$sqlUpdate = "UPDATE ExamenPostulante SET idOpcReg = ".$rbtn3." WHERE idPosReg = ".$hdnPos." AND idPreReg = ".$hdnPreg3;
+		$this->getDb()->Execute($sqlUpdate);
+		$sqlUpdate = "UPDATE ExamenPostulante SET idOpcReg = ".$rbtn4." WHERE idPosReg = ".$hdnPos." AND idPreReg = ".$hdnPreg4;
+		$this->getDb()->Execute($sqlUpdate);
+
+		if ($NombreBoton=="Siguiente")
+		{
+			if (($hdnBloquePregunta) != 13)
+			{
+				$indiceInicialPregunta = (($hdnBloquePregunta+1)*4)-3;
+				$indiceFinalPregunta   = $indiceInicialPregunta+4;
+			}
+			else
+			{
+				//estamos en el ultimo bloque
+				$indiceInicialPregunta = 59;
+				$indiceFinalPregunta   = 60;
+			}
+			
 		}
-		$this->getSmarty()->assign("_resumen_regional", $_result);
-	}
+		elseif ($NombreBoton=="Anterior")
+		{
+			if (($hdnBloquePregunta) != 1)
+			{
+				$indiceInicialPregunta = (($hdnBloquePregunta-1)*4)-3;
+				$indiceFinalPregunta   = $indiceInicialPregunta+4;
+			}
+			else
+			{
+				//estamos en el ultimo bloque
+				$indiceInicialPregunta = 1;
+				$indiceFinalPregunta   = 4;
+			}
+		}
+		
+		/*Visualizar sig/ant preguntas*/
+		$sqlExamenPostulante =
+			"SELECT EP.idExaPos, EP.idExaTipo, EP.idPosReg, EP.idPreReg, EP.OrdenPregunta, EP.idOpcReg,
+			p.nombrepregunta, r.idopcreg, r.nombrerespuesta
+			FROM ExamenPostulante EP
+			INNER JOIN Preguntas P ON EP.IDPREREG = P.IDPREREG
+			LEFT JOIN opcionesrpta R ON EP.IDPREREG = R.IDPREREG
+			WHERE ep.idposreg = ".$hdnPos." AND ep.ordenpregunta between ".$indiceInicialPregunta." and ".$indiceFinalPregunta." 
+			ORDER BY ep.ordenpregunta, r.numeroordenrespuesta";
+			
+			
+			$rsExamenPostulante = $this->getDb()->Execute($sqlExamenPostulante);
+			while (!$rsExamenPostulante->EOF) {
+				$resultExamenPostulante[ ] = $rsExamenPostulante->fields;
+				$rsExamenPostulante->MoveNext();
+			}
+
+		
+		$sqlPreguntasPostulante =
+			"SELECT EP.idExaPos, EP.idExaTipo, EP.idPosReg, EP.idPreReg, EP.OrdenPregunta, EP.idOpcReg,
+			p.nombrepregunta, p.cantidadopciones 
+			FROM ExamenPostulante EP
+			INNER JOIN Preguntas P ON EP.IDPREREG = P.IDPREREG
+			WHERE ep.idposreg = ".$hdnPos." AND ep.ordenpregunta between ".$indiceInicialPregunta." and ".$indiceFinalPregunta." 
+			ORDER BY ep.ordenpregunta";
+			
+			$rsPreguntasPostulante = $this->getDb()->Execute($sqlPreguntasPostulante);
+			while (!$rsPreguntasPostulante->EOF) {
+				$resultPreguntasPostulante[ ] = $rsPreguntasPostulante->fields;
+				$rsPreguntasPostulante->MoveNext();
+			}
+		if ($NombreBoton=="Siguiente")
+			$this->getSmarty()->assign( "bloquepregunta", $hdnBloquePregunta+1);
+		elseif ($NombreBoton=="Anterior")
+			$this->getSmarty()->assign( "bloquepregunta", $hdnBloquePregunta-1);
+		
+		$fechaHoraActual = date("Y/m/d G:i:s");
+		$fechaHoraCierre = _FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN;
+
+		$this->getSmarty()->assign( "fechaHoraActual",$fechaHoraActual);
+		$this->getSmarty()->assign( "fechaHoraCierre",$fechaHoraCierre);
+		
+		$tiemporestante = (strtotime(date("Y/m/d G:i:s")) - strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN))*1000;
+		$this->getSmarty()->assign( "tiemporestante",$tiemporestante);
+		$this->getSmarty()->assign( "idpostulante",$hdnPos);
+		$this->getSmarty()->assign( "lista_preguntas_postulante", $resultPreguntasPostulante);	
+		$this->getSmarty()->assign( "lista_examen_postulante", $resultExamenPostulante);	
+		$retorna = $this->getSmarty()->fetch( "OTROS/examen_postulante.tpl", $cache_id );
+		echo $retorna;
+	}	
 	
 }

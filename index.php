@@ -13,4 +13,19 @@ $smarty->cache_lifetime = _CACHE_LIFETIME;
 $cache_id = "index-html.tpl";
 $smarty->assign("cache_id", $cache_id);
 # Mostramos la plantilla
+
+/*$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+$dfechaHoraInicioExamen   = strtotime(_FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN);*/
+
+$fechaHoraActual = date("Y/m/d G:i:s");
+$fechaHoraInicial = _FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN;
+
+$smarty->assign( "fechaHoraActual",$fechaHoraActual);
+$smarty->assign( "fechaHoraInicial",$fechaHoraInicial);
+
+if($dFechaHoraServidor >= $dfechaHoraInicioExamen)
+	$smarty->assign( "examen_iniciado", "S");
+else
+	$smarty->assign( "examen_iniciado", "N");
+
 $smarty->display("index-html.tpl", $cache_id);

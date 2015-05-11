@@ -109,7 +109,7 @@ function popUp(URL) {
 function popUp2(URL) {
     day = new Date();
     id = day.getTime();
-    eval("page" + id + " = window.open(URL, '" + id + "', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=1,width=790,height=600,left = 112,top = 84');");
+    eval("page" + id + " = window.open(URL, '" + id + "', 'toolbar=0,scrollbars=1,location=0,statusbar=0,menubar=0,resizable=1,width=790,height=600,left = 112,top = 84');");
 }
 function printDiv() {
 
@@ -250,5 +250,8 @@ function printDiv() {
 
 function MostrarPantalla(id) {
 	if (id=="regeotro")
-		getPageWeb ( '', 'ExamenPostulante', 'getReporteNotasExamen', 'dvDetallePrincipal', '&tipoProc=OTROS');
+		getPageWeb ( '', 'ExamenPostulante', 'getReporteNotasExamen', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera&estado=');
+	if (id=="resabogen")
+		getPageWeb ( '', 'Preguntas', 'getPreguntas', 'dvDetallePrincipal', '&tipoProc=OTROS&pantalla=cabecera&estado=');
+	
 }

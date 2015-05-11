@@ -33,8 +33,10 @@ define( "_DB_TIPO", "oci8" );
 
 define( "_DB_USUARIO", "DBEXAMEN" );
 define( "_DB_CLAVE", "DBEXAMEN" );
-define( "_FECHA_LIMITE_EXAMEN", "2015/05/06" );
-define( "_HORA_LIMITE_EXAMEN", "20:00:00" );
+define( "_FECHA_INICIO_EXAMEN", "2015/05/08" );
+define( "_HORA_INICIO_EXAMEN", "12:29:00" );
+define( "_FECHA_LIMITE_EXAMEN", "2025/05/08" );
+define( "_HORA_LIMITE_EXAMEN", "18:28:00" );
 
 define( "_CACHE_LIFETIME", "0" );
 define( "_MAGIC_QUOTES", "true" );

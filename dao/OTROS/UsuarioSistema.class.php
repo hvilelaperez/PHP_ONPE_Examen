@@ -41,8 +41,9 @@ class UsuarioSistema extends core {
 	}
 	
 	public function LogueoPostulante($params,$usuario) {
-		if ($this->ValidarFechaHoraCierreExamen()) return;
+		/*if ($this->ValidarFechaHoraCierreExamen()) return;
 		if ($this->ValidarPostulanteTerminoExamen($usuario[0]["IDUSUARIO"])) return;
+		if (!$this->ValidarExamenIniciado()) return;*/
 		
 		//validar si ya existe un orden para el postulante ingresado
 		$sqlValidarExamenPostulante = "SELECT *  
@@ -109,6 +110,16 @@ class UsuarioSistema extends core {
 			$resultPreguntasPostulante[ ] = $rsPreguntasPostulante->fields;
 			$rsPreguntasPostulante->MoveNext();
 		}
+		
+		/*$tiemporestante = date('s',strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN) - strtotime(date("Y/m/d G:i:s"))));
+		$this->getSmarty()->assign( "tiemporestante",$tiemporestante);*/
+		
+		$fechaHoraActual = date("Y/m/d G:i:s");
+		$fechaHoraCierre = _FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN;
+
+		$this->getSmarty()->assign( "fechaHoraActual",$fechaHoraActual);
+		$this->getSmarty()->assign( "fechaHoraCierre",$fechaHoraCierre);
+		
 		$this->getSmarty()->assign( "idpostulante",$usuario[0]["IDPOSREG"]);
 		$this->getSmarty()->assign( "bloquepregunta",1);  // inicial
 		$this->getSmarty()->assign( "lista_preguntas_postulante", $resultPreguntasPostulante);	
@@ -119,9 +130,9 @@ class UsuarioSistema extends core {
 	
 	public function ValidarFechaHoraCierreExamen() {
 		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
-		$dfechaHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
+		$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
 
-		if($dFechaHoraServidor >= $dfechaHoraExamen)
+		if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
 		{
 			$this->getSmarty()->assign( "examen_cerrado", "S");
 			$retorna = $this->getSmarty()->fetch( "OTROS/examen_postulante.tpl", $cache_id );
@@ -129,6 +140,20 @@ class UsuarioSistema extends core {
 			return true;
 		}
 		return false;
+	}
+
+	public function ValidarExamenIniciado() {
+		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+		$dfechaHoraInicioExamen   = strtotime(_FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN);
+
+		if($dfechaHoraInicioExamen >= $dFechaHoraServidor)
+		{
+			$this->getSmarty()->assign( "examen_iniciado", "N");
+			$retorna = $this->getSmarty()->fetch( "OTROS/examen_postulante.tpl", $cache_id );
+			echo $retorna;
+			return false;
+		}
+		return true;
 	}
 	
 	public function ValidarPostulanteTerminoExamen($usuario) {
@@ -148,6 +173,53 @@ class UsuarioSistema extends core {
 			return true;
 		}
 		return false;
+	}
+	
+	
+	public function ValidarLogin($params) {
+		//ValidarFechaHoraCierreExamen
+		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+		$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
+
+
+		if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
+		{
+			$examen_cerrado = "S";
+			echo "examencerrado_".$examen_cerrado;
+			//echo json_encode($examen_cerrado);
+			return;
+		}
+		
+		
+		//ValidarExamenIniciado
+		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+		$dfechaHoraInicioExamen   = strtotime(_FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN);
+
+		if($dfechaHoraInicioExamen >= $dFechaHoraServidor)
+		{
+			$examen_iniciado = "N";
+			echo "exameniniciado_".$examen_iniciado;
+			//echo json_encode($examen_iniciado);
+			return;
+		}
+		
+		//ValidarPostulanteTerminoExamen
+		$sqlValidarPostulanteTermino = "SELECT *  
+									  FROM Postulante P 
+									  INNER JOIN USUARIO_SISTEMA U ON U.IdUsuario = P.IdUsuario
+									  WHERE P.CIERREEXAMEN=1 AND P.IDUSUARIO = ".$usuario;
+			
+
+		$rsValidarPostulanteTermino = $this->getDb()->Execute($sqlValidarPostulanteTermino);
+		
+		if ($rsValidarPostulanteTermino->RecordCount())
+		{
+			$usuario_termino_examen = "S";
+			echo "usuarioterminoexamen_".$usuario_termino_examen;
+			//echo json_encode($usuario_termino_examen);
+			return;
+		}
+		
 	}
 	
 	

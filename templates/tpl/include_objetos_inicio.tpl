@@ -8,6 +8,7 @@
         <meta name="description"  content="{$WEB_DESCRIPCION}" />
         <link href="css/style.css" rel="stylesheet" type="text/css" media="screen"/>
         <link href="css/style.css" rel="stylesheet" type="text/css" media="print"/>
+        <link href="css/stylecountdown.css" rel="stylesheet" type="text/css" media="print"/>
         <script type="text/javascript" src="javascript/includes.js" ></script>
         <!--[if IE]>
         <link href="css/style_ie.css" rel="stylesheet" type="text/css" media="screen"/>
@@ -18,6 +19,7 @@
         <script language="javascript" type="text/javascript" src="javascript/funciones.js"></script>
         <script language="javascript" type="text/javascript" src="javascript/resultados.js"></script>
         <script language="javascript" type="text/javascript" src="javascript/actas.js"></script>
+		<script language="javascript" type="text/javascript" src="javascript/jcountdown/jquery.jcountdown.js"></script>
 
 
     </head>

@@ -96,6 +96,14 @@ class ExamenPostulante extends core
 		elseif ($NombreBoton=="Anterior")
 			$this->getSmarty()->assign( "bloquepregunta", $hdnBloquePregunta-1);
 		
+		$fechaHoraActual = date("Y/m/d G:i:s");
+		$fechaHoraCierre = _FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN;
+
+		$this->getSmarty()->assign( "fechaHoraActual",$fechaHoraActual);
+		$this->getSmarty()->assign( "fechaHoraCierre",$fechaHoraCierre);
+		
+		$tiemporestante = (strtotime(date("Y/m/d G:i:s")) - strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN))*1000;
+		$this->getSmarty()->assign( "tiemporestante",$tiemporestante);
 		$this->getSmarty()->assign( "idpostulante",$hdnPos);
 		$this->getSmarty()->assign( "lista_preguntas_postulante", $resultPreguntasPostulante);	
 		$this->getSmarty()->assign( "lista_examen_postulante", $resultExamenPostulante);	
@@ -141,27 +149,33 @@ class ExamenPostulante extends core
 	
 		$sqlReporteNotasExamen =
 		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.nombre,  
-				PosUsuario.apellido, 
-				sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
-									  Then 0 Else 2 End) as TotalPuntos,
-				case When 
-						sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
-						  Then 0 Else 2 End) >= 52 Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
-			from examenpostulante ExaPostulan
+            PosUsuario.apellido, sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
+                                          Then 0 Else 2 End) as TotalPuntos,
+					  case When 
+							sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
+							  Then 0 Else 2 End) >= 52 Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
+				  from examenpostulante ExaPostulan
 			inner join (select pgtas.idexatipo, pgtas.idprereg, Rptas.idOpcReg,
-						rptas.numeroordenrespuesta, rptas.respuestacorrecta 
-						from preguntas pgtas 
-						inner join opcionesrpta Rptas on pgtas.idprereg=rptas.idprereg) PgtasRptas 
-						on ExaPostulan.idexatipo = PgtasRptas.idexatipo and ExaPostulan.idprereg = PgtasRptas.idprereg
+							   rptas.numeroordenrespuesta, rptas.respuestacorrecta 
+						  from preguntas pgtas 
+					inner join opcionesrpta Rptas
+							on pgtas.idprereg=rptas.idprereg) PgtasRptas 
+					on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
+					and ExaPostulan.idprereg = PgtasRptas.idprereg
 			inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
-					   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
-					   postulan.idexatipo, usuario.tipousuario
-						from usuario_sistema Usuario 
-						inner join postulante Postulan on Postulan.idUsuario= usuario.idusuario ) PosUsuario
-						on PosUsuario.idposreg = ExaPostulan.idposreg
+							   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
+							   postulan.idexatipo, usuario.tipousuario
+						  from usuario_sistema Usuario 
+					inner join postulante Postulan 
+							on Postulan.idUsuario= usuario.idusuario ) PosUsuario
+					on PosUsuario.idposreg = ExaPostulan.idposreg
 			Where  PgtasRptas.respuestacorrecta = 1 
-			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, PosUsuario.nombre, PosUsuario.apellido";
-			
+			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, 
+					 PosUsuario.nombre, PosUsuario.apellido	";
+		if ($params["estado"]=="APROBADO")
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>=52 ";
+		elseif ($params["estado"]=="DESAPROBADO")
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<52 ";
 			
 			$rsReporteNotasExamen = $this->getDb()->Execute($sqlReporteNotasExamen);
 			while (!$rsReporteNotasExamen->EOF) {
@@ -170,8 +184,120 @@ class ExamenPostulante extends core
 			}
 			
 		$this->getSmarty()->assign("_reporte_notas_examen", $resultReporteNotasExamen );
-		$retorna = $this->getSmarty()->fetch( "OTROS/reporte_notas_examen.tpl", $cache_id );
+		
+		if ($params["pantalla"]=="cabecera")
+			$retorna = $this->getSmarty()->fetch( "OTROS/reporte_notas_examen.tpl", $cache_id );
+		elseif ($params["pantalla"]=="detalle")
+			$retorna = $this->getSmarty()->fetch( "OTROS/reporte_notas_examen_detalle.tpl", $cache_id );
 		echo $retorna;
 	}
 
+	public function getReporteNotasExamenExcel($estado) {
+	
+		$sqlReporteNotasExamen =
+		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.nombre,  
+            PosUsuario.apellido, sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
+                                          Then 0 Else 2 End) as TotalPuntos,
+					  case When 
+							sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
+							  Then 0 Else 2 End) >= 52 Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
+				  from examenpostulante ExaPostulan
+			inner join (select pgtas.idexatipo, pgtas.idprereg, Rptas.idOpcReg,
+							   rptas.numeroordenrespuesta, rptas.respuestacorrecta 
+						  from preguntas pgtas 
+					inner join opcionesrpta Rptas
+							on pgtas.idprereg=rptas.idprereg) PgtasRptas 
+					on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
+					and ExaPostulan.idprereg = PgtasRptas.idprereg
+			inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
+							   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
+							   postulan.idexatipo, usuario.tipousuario
+						  from usuario_sistema Usuario 
+					inner join postulante Postulan 
+							on Postulan.idUsuario= usuario.idusuario ) PosUsuario
+					on PosUsuario.idposreg = ExaPostulan.idposreg
+			Where  PgtasRptas.respuestacorrecta = 1 
+			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, 
+					 PosUsuario.nombre, PosUsuario.apellido
+		";
+		if ($estado=="APROBADO")
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>=52 ";
+		elseif ($estado=="DESAPROBADO")
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<52 ";
+			
+			$rsReporteNotasExamen = $this->getDb()->Execute($sqlReporteNotasExamen);
+			while (!$rsReporteNotasExamen->EOF) {
+				$resultReporteNotasExamen[ ] = $rsReporteNotasExamen->fields;
+				$rsReporteNotasExamen->MoveNext();
+			}
+			
+		$this->getSmarty()->assign("_reporte_notas_examen", $resultReporteNotasExamen );
+		return $this->getSmarty()->fetch( "OTROS/excel_reporte_notas.tpl", $cache_id );;
+	}
+	
+	public function getReporteComision($params) {
+	
+		$sqlReporteComision =
+		    "Select  ExaPostulan.idposreg, 
+        PosUsuario.dni, 
+        PosUsuario.cup,
+        PosUsuario.Apellido,
+        PosUsuario.nombre,
+        /*PgtasRptas.ordenpregunta as OrdenRealPregunta,*/
+        ExaPostulan.ordenpregunta as OrdenPostuPregunta, 
+        PgtasRptas.NombrePregunta as TextoPregunta,
+        PgtasRptas.numeroordenrespuesta as OpcionRealCorrecta,
+        PgtasRptas.NombreRespuesta as TextoRespuestaCorrecta,
+        nvl(( Select numeroordenrespuesta from opcionesrpta OpcRealRpta     
+           where OpcRealRpta.idexatipo = ExaPostulan.idexatipo 
+          and OpcRealRpta.idprereg = ExaPostulan.idprereg 
+          and OpcRealRpta.idopcreg = ExaPostulan.idopcreg) ,0) as OpcionPostuMarcada, 
+        nvl(( Select NombreRespuesta from opcionesrpta OpcRealRpta     
+           where OpcRealRpta.idexatipo = ExaPostulan.idexatipo 
+          and OpcRealRpta.idprereg = ExaPostulan.idprereg 
+          and OpcRealRpta.idopcreg = ExaPostulan.idopcreg) ,' ') as TextoRespuestaPostu, 
+        /*ExaPostulan.idOpcReg as IdOpcRespta_Marcada,*/
+        Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
+                                          Then 0 Else 2 End as TotalPuntos
+      from examenpostulante ExaPostulan
+		inner join Preguntas PreguntasOnpe     
+				   on PreguntasOnpe.idexatipo = ExaPostulan.idexatipo 
+				  and PreguntasOnpe.idprereg = ExaPostulan.idprereg 
+		inner join (
+					  select pgtas.idexatipo, pgtas.idprereg, Rptas.idOpcReg,
+										 rptas.numeroordenrespuesta, rptas.respuestacorrecta, 
+										 pgtas.ordenpregunta, pgtas.nombrepregunta, Rptas.nombrerespuesta
+									from preguntas pgtas 
+							  inner join opcionesrpta Rptas
+									  on pgtas.idprereg=rptas.idprereg
+									 and Rptas.respuestacorrecta = 1
+									  ) PgtasRptas 
+							  on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
+							  and ExaPostulan.idprereg = PgtasRptas.idprereg
+		inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
+						   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
+						   postulan.idexatipo, usuario.tipousuario
+					  from usuario_sistema Usuario 
+				inner join postulante Postulan 
+						on Postulan.idUsuario= usuario.idusuario ) PosUsuario
+				on PosUsuario.idposreg = ExaPostulan.idposreg ";
+			
+			$idposreg = $params["idposreg"];
+			if ($idposreg!="")
+				$sqlReporteComision .=	"AND ExaPostulan.idposreg = ".$idposreg." ";
+		
+			$sqlReporteComision .=	"ORDER BY ExaPostulan.idposreg,  ExaPostulan.ordenpregunta";		
+		
+			$rsReporteComision = $this->getDb()->Execute($sqlReporteComision);
+			while (!$rsReporteComision->EOF) {
+				$resultReporteComision[ ] = $rsReporteComision->fields;
+				$rsReporteComision->MoveNext();
+			}
+			
+		$this->getSmarty()->assign("_reporte_comision", $resultReporteComision );
+		$retorna = $this->getSmarty()->fetch( "OTROS/reporte_comision.tpl", $cache_id );
+		echo $retorna;
+	}
+
+	
 }

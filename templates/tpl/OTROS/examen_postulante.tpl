@@ -6,6 +6,9 @@ Datos de usuario no válido
 {elseif $usuario_termino_examen eq "S"}
 Postulante dió por terminado el examen.
 <input type="button" value="Regresar" onclick="location.href='/EXAMEN2015/'">
+{elseif $examen_iniciado eq "N"}
+El examen no ha iniciado.
+<input type="button" value="Regresar" onclick="location.href='/EXAMEN2015/'">
 {else}
 	<input type=hidden id="hdnBloquePregunta" value={$bloquepregunta}>
 	<input type=hidden id="hdnPos" value={$idpostulante}>
@@ -14,6 +17,41 @@ Postulante dió por terminado el examen.
 	{assign var=cantidadPreguntasPorBloque value=4}
 		
 		<div id="dvBloque{$bloquepregunta}">
+			<div id="container">
+				<h1>Falta para iniciar el Examen</h1><br />
+				<p id="time3" class="time"></p>
+			</div>
+			{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
+			{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
+			
+			<script type="text/javascript">
+					$("#time3").countdown({
+						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
+						date: "{$fechaHoraCierre}",
+						yearsAndMonths: true,
+						
+						servertime: function() { 
+							var time = null; 
+							time = new Date('{$fechaHoraActual}');
+							//time = new Date();
+							time = time.getTime();
+							return time; 
+						},
+						hoursOnly: false,
+						onComplete: function( event ) {
+							//$("#container").hide();
+							getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+							  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+							  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+							  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+							  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+							  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+						},
+						leadingZero: true
+					});
+
+			</script>		
+		
 			{if $bloquepregunta eq 13}
 				{assign var=cantidadPreguntasPorBloque value=2}
 			{/if}
@@ -45,11 +83,26 @@ Postulante dió por terminado el examen.
 			{/if}
 			<br>
 			<input type="button"  value="Terminar" onclick="TerminarExamen()">
+			<br>
+			<h3>Página: {$bloquepregunta}</h3>
 		</div>
 		  
 <script>
 
 var indiceBloque = {$bloquepregunta};
+//var tiempoRestante = 300000; //{$tiemporestante*1000};
+
+/*setTimeout(
+	function()
+	{ 
+		getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+		  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+		  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+		  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+		  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+		  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+	}
+, tiempoRestante);*/
 
 function Anterior() {
 
