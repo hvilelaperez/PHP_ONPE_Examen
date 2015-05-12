@@ -18,8 +18,8 @@ El examen no ha iniciado.
 		
 		<div id="dvBloque{$bloquepregunta}">
 			<div id="container">
-				<h1>Falta para iniciar el Examen</h1><br />
-				<p id="time3" class="time"></p>
+				<h8>El examen terminara en:</h8>
+				<h9><p id="time3" class="time"></p></h9>
 			</div>
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
@@ -56,18 +56,24 @@ El examen no ha iniciado.
 				{assign var=cantidadPreguntasPorBloque value=2}
 			{/if}
 			{for $num=1 to $cantidadPreguntasPorBloque}
-					<input type=hidden id="hdnPreg{$num}" value="{$lista_preguntas_postulante[$indicePreguntaPostulante]["IDPREREG"]}">
-					{$lista_preguntas_postulante[$indicePreguntaPostulante]["ORDENPREGUNTA"]}. Pregunta: {$lista_preguntas_postulante[$indicePreguntaPostulante]["NOMBREPREGUNTA"]}
-					<br>
-					<table>
+					<table >
+					<tr>
+						  <td class="tdPreg1">
+							<input  type=hidden id="hdnPreg{$num}" value="{$lista_preguntas_postulante[$indicePreguntaPostulante]["IDPREREG"]}">
+							{$lista_preguntas_postulante[$indicePreguntaPostulante]["ORDENPREGUNTA"]}.  {$lista_preguntas_postulante[$indicePreguntaPostulante]["NOMBREPREGUNTA"]}
+							</td>
+							<br>
+					</tr>
+					</table>
+					<table border="0" cellpadding="0" cellspacing="0">
 					{for $indiceRespuesta=1 to $lista_preguntas_postulante[$indicePreguntaPostulante]["CANTIDADOPCIONES"]}
 						<tr>
-						  <td><input type="radio" class="msg_radio{$num}" name="rbtn{$indicePreguntaPostulante+1}" value="{$lista_examen_postulante[$indiceExamenPostulante]['IDOPCREG']}"
+						  <td class="tdRespCol11" style="width: 10%;"><input type="radio" class="msg_radio{$num}" name="rbtn{$indicePreguntaPostulante+1}" value="{$lista_examen_postulante[$indiceExamenPostulante]['IDOPCREG']}"
 								{if $lista_preguntas_postulante[$indicePreguntaPostulante]['IDOPCREG'] eq $lista_examen_postulante[$indiceExamenPostulante]['IDOPCREG']}
 									checked="checked"
 								{/if}
 						  ></td>
-						  <td>{$lista_examen_postulante[$indiceExamenPostulante]["NOMBRERESPUESTA"]}</td>
+						  <td class="tdRespCol21">{$lista_examen_postulante[$indiceExamenPostulante]["NOMBRERESPUESTA"]}</td>
 						</tr>
 						{assign var=indiceExamenPostulante value=$indiceExamenPostulante+1}
 					{/for}
@@ -76,28 +82,26 @@ El examen no ha iniciado.
 			{/for}
 			
 			{if $bloquepregunta neq 1}
-			<input type="button" value="Anterior" onclick="Anterior()">
+			<button onclick="Anterior()" class="button"> &larr; Anterior </button>
 			{/if}
 			{if $bloquepregunta neq 13}
-			<input type="button"  value="Siguiente" onclick="Siguiente()">
+			<button onclick="Siguiente()" class="button"> Siguiente &rarr; </button>
 			{/if}
 			<br>
-			<input type="button"  value="Terminar" onclick="TerminarExamen()">
+			<button onclick="TerminarExamen()" class="button"> Terminar Examen </button>
 			<br>
-			<h3>Página: {$bloquepregunta}</h3>
+			<h8>Página: {$bloquepregunta}</h8>
 		</div>
 		  
 <script>
 
 var indiceBloque = {$bloquepregunta};
-//var tiempoRestante = 300000; //{$tiemporestante*1000};
-
 
 function Anterior() {
 
   if (!ValidarIngresoRadioButton())
   {
-	alert("Por favor responder las preguntas en la pantalla.");
+	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
 
@@ -119,7 +123,7 @@ function Siguiente() {
 
   if (!ValidarIngresoRadioButton())
   {
-	alert("Por favor responder las preguntas en la pantalla.");
+	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
 
@@ -141,7 +145,7 @@ function TerminarExamen() {
 
   if (!ValidarIngresoRadioButton())
   {
-	alert("Por favor responder las preguntas en la pantalla.");
+	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
 

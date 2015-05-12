@@ -6,28 +6,38 @@
         <div class="contenido">
         <div class="contCentroInteriores" >
             <div class="contPrincipal"> 
-                {include file="include_html_fecha.tpl"} 
                 <div style="clear:both"></div>
                 <div class="contTitElecc">
 					<div id="dvDetalle">
-						{*if $examen_iniciado eq "S"*}
-							<div id="dvLogueo">
-								DNI: <input id="txtDni" type=text value="adm">
-								Contraseña: <input id="txtContrasena" type="password" value="1">
-								CUP: <input id="txtCup" type="text" value="">
-								<input type="button" value="Ingresar" onclick="Loguear()">
-								<br>
-								<a id="mensaje"></a>
+						
+						    <div class="dvLogueocss">
+								<div id="dvLogueo">
+									<h7>DNI: </h7><input id="txtDni" type=text value="adm"><br>
+									<h7>Contraseña: </h7><input id="txtContrasena" type="password" value="1"><br>
+									<h7>CUP: </h7><input id="txtCup" type="text" value=""><br>
+									<br>
+									<img id="siimage" src="librerias/securimage/securimage_show.php?sid=0.967686291619039" alt="CAPTCHA Image" align="left" /> 
+									<a tabindex="-1" style="border-style: none;" href="#" title="Refrescar Imagen" onClick="document.getElementById('siimage').src = 'librerias/securimage/securimage_show.php?sid=' + Math.random(); this.blur(); return false">
+									<img id="refresh" src="imagenes/refresh.png" alt="Reload Image" onClick="this.blur()" align="bottom" border="0" />
+									</a>           
+									<p>Refrescar</p>
+									<input maxlength="8" size="9" type="text" class="input-creadenciales" id="code" name="cpt" pattern="[A-Za-z0-9ñÑ]+"	/>
+									<br>
+									<button onclick="Loguear()" class="button">Ingresar</button>
+									<br>
+									<a id="mensaje"></a>
+								</div>
 							</div>
 							<br><br>
-						{*/if*}
-						<div class="TextoInfoExamen">
-							<input type="button" value="Verificar Información previa al Examen" onclick="javascript:popUp2 ( 'infoexamen.html' )" >
-						<div>
+							
+							<div class="TextoInfoExamen">
+								<button onclick="javascript:popUp2 ( 'infoexamen.html' )" class="button" >Verificar Información previa al Examen</button>
+							<div>
+						
 						<div id="container">
-							<h1>Falta para iniciar el Examen</h1><br />
-							<p id="time2" class="time"></p>
-						</div>
+							<h8>El examen empezara en:</h8><br />
+							<h9><p id="time2" class="time"></p></h9>
+							<br></br>						</div>
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
 						
@@ -66,8 +76,13 @@
     {include file="include_html_pie.tpl"} 
     </div>
 <script>
+
+$("#txtDni").focus();
+
 function Loguear() {
-var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarLogin&cup="+document.getElementById('txtCup').value+ 
+
+var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarLogin"+
+				"&cpt="+$("#code").val()+"&cup="+document.getElementById('txtCup').value+ 
 				"&dni="+document.getElementById('txtDni').value+ 
 				"&contrasena="+document.getElementById('txtContrasena').value;
 
@@ -78,21 +93,25 @@ $.ajax({
             data: 	datax,
             success: function(data, textStatus) {
 			
-                if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
+                if ((data.split("_")[0] == "captchaincorrecto") && (data.split("_")[1] == "S"))
 				{
-					alert("Datos de usuario no válido");return;
+					alert("El Captcha ingresado el inválido");reloadCaptcha();$("#code").val("");return;
+				}
+				else if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
+				{
+					alert("Datos de usuario no válido");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
 				{
-					alert("El examen se encuentra cerrado");return;
+					alert("El examen se encuentra cerrado");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "exameniniciado") && (data.split("_")[1] == "N"))
 				{
-					alert("El examen no ha iniciado");return;
+					alert("El examen no ha iniciado");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "usuarioterminoexamen_") && (data.split("_")[1] == "S"))
 				{
-					alert("El postulante dio por terminado el examen");return;
+					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#code").val("");return;
 				}
 				
 				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&contrasena='+document.getElementById("txtContrasena").value);

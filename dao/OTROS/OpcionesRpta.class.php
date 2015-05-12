@@ -19,11 +19,15 @@ class OpcionesRpta extends core
 
 		$this->getDb()->Execute($sqlInsert);
 		
+		$this->ActualizarCantidadOpcionesxPregunta($idpregunta);
+	}
+
+	public function ActualizarCantidadOpcionesxPregunta($idPregunta) {
 		//Actualizar cantidad de opciones por pregunta
 		$sqlUpdate = "UPDATE PREGUNTAS SET CANTIDADOPCIONES = (SELECT COUNT(*) FROM PREGUNTAS WHERE IDPREREG=".$idpregunta." AND ACTIVO=1) WHERE idPreReg = ".$idpregunta;
 		$this->getDb()->Execute($sqlUpdate);
 	}
-
+	
 	public function ValidarUnaRespuestaCorrectaxPregunta($params) {
 
 		
@@ -65,6 +69,9 @@ class OpcionesRpta extends core
 				
 		$sqlDelete = "DELETE FROM OPCIONESRPTA WHERE idOpcReg = ".$idrespuesta;
 		$this->getDb()->Execute($sqlDelete);
+		
+		$idpregunta = $params["idpregunta"];
+		$this->ActualizarCantidadOpcionesxPregunta($idpregunta);
 	}	
 
 	public function getRespuestasxPregunta($params) {

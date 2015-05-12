@@ -1,4 +1,4 @@
-html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, dl, dt, dd, ol, ul, li, fieldset, form,  legend, table, caption, tbody, tfoot, thead, tr, th, td, center, u, b, i {
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6,h7,h8,h9,p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, dl, dt, dd, ol, ul, li, fieldset, form,  legend, table, caption, tbody, tfoot, thead, tr, th, td, center, u, b, i {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -50,6 +50,142 @@ body {
 	background-color:#cdced3;
 	font-family:Arial, Verdana;
 }
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+h7 {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+h8 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+h9 {
+  font-size: 23px;
+  font-weight: bold;
+  color: #CA2D11;
+	
+}
+
+input[type=radio] {
+    padding-left:5px;
+    padding-right:5px;
+    border-radius:15px;
+
+    -webkit-appearance:button;
+
+    border: double 2px #00F;
+
+    background-color:#0b0595;
+    color:#FFF;
+    white-space: nowrap;
+    overflow:hidden;
+
+    width:15px;
+    height:15px;
+}
+
+input[type=radio]:checked {
+    background-color:#000;
+    border-left-color:#06F;
+    border-right-color:#06F;
+}
+
+input[type=radio]:hover {
+    box-shadow:0px 0px 10px #1300ff;
+}
+
+
+.tdPreg1{
+	font-size: 18px;
+	text-align:left;
+	color:#000000
+}
+
+#tdPreg2{
+	font-size: 18px;
+	text-align:left;
+	color:#000000
+}
+			
+#tdPreg3{
+	font-size: 18px;
+	text-align:left;
+	color:#000000
+}
+			
+#tdPreg4{
+	font-size: 18px;
+	text-align:left;
+	color:#000000
+}
+						
+
+.tdRespCol11{
+	text-align:Center;
+}
+
+#tdRespCol12{
+	text-align:Center;
+}
+				
+#tdRespCol13{
+	text-align:Center;
+}
+
+#tdRespCol14{
+	text-align:Center;
+}
+
+.tdRespCol21{
+	text-align:Left;
+	font-size: 14px;
+	 font-weight: bold; 
+}
+
+#tdRespCol22{
+	text-align:Left;
+	font-size: 14px;
+	 font-weight: bold; 
+}
+				
+#tdRespCol23{
+	text-align:Left;
+	font-size: 14px;
+	 font-weight: bold; 
+}
+
+#tdRespCol24{
+	text-align:Left;
+	font-size: 14px;
+	 font-weight: bold; 
+}
+
+				
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+}
+/* Zebra striping */
+tr:nth-of-type(odd) { 
+  background: #eee; 
+}
+th { 
+  background: #333; 
+  color: white; 
+  font-weight: bold; 
+}
+td, th { 
+  padding: 6px; 
+  border: 1px solid #ccc; 
+  text-align: left; 
+}
+
+
+
 .clear{
 	clear:both;
 }
@@ -382,7 +518,7 @@ body {
     background-repeat: no-repeat;*/
 	background:#f8f9fa;
     float: left;
-    min-height: 500px;
+    min-height: 200px;
     width: 232px;
 }
 
@@ -622,12 +758,22 @@ body {
     text-align: center;	
 }
 .datosOnpe{
-    color: #666666;
+    color: #FFFFFF;
+	background-color: #6F757B;
     font-family: Arial,Helvetica,sans-serif;
     font-size: 13px;
-    margin: 30px auto;
+    margin: 0px auto;
     text-align: center;
-    width: 550px;}
+	width:623px;
+	padding-left: 200px;
+    padding-right: 200px;
+    padding-top: 10px;
+	padding-bottom:10px;
+}
+
+
+
+	
 .contTitElecc strong{
 	font-size: 70px;
 	font-weight: bold;
@@ -759,14 +905,139 @@ body {
 	-webkit-box-shadow: 0 5px 5px 0 #000000;
 	box-shadow: 0 5px 5px 0 #000000;
 }
+
+.contCentroInteriores .button {
+	background-color: #2DA5DA;
+	float:center;
+	height: 38px;
+	overflow: hidden;
+	margin: 10px 0 0 0px;
+	padding: 0 38px;
+	outline: none;
+	border: 10;
+	font: 300 15px/39px 'Open Sans', Helvetica, Arial, sans-serif;
+	font-weight: bold;
+	text-decoration: none;
+	color: #fff;
+	cursor: pointer;
+}
+
+.button1 {
+	background-color: #2DA5DA;
+	float:center;
+	height: 38px;
+	overflow: hidden;
+	margin: 10px 0 0 0px;
+	padding: 0px;
+	outline: none;
+	border: 10;
+	font: 300 15px/39px 'Open Sans', Helvetica, Arial, sans-serif;
+	font-weight: bold;
+	text-decoration: none;
+	color: #fff;
+	cursor: pointer;
+}
+
+
+
 .contPrincipal{
 	width:790px; 
 	background-color:#FFFFFF;
-	padding-bottom:30px;
+	padding-bottom:0px;
 	
 	border-left:1px solid #d8dbe3;
 	float:left;}
+
+
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Div del Logueo
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+.dvLogueocss{
 	
+	width: 285px;
+	padding: 40px;
+
+	border-top: 5px solid #33B5E5;
+	border-radius: 3px;
+	box-shadow: 0px 1px 2px 0px ;
+	
+    font-family: Arial;
+    font-size: 12px;
+      padding-top: 30px;
+    text-align: center;	
+	rgba(0, 0, 0, 0.15);
+	margin: 20px auto 0px;
+}
+
+.dvLogueocss .button {
+	background-color: #2DA5DA;
+	float:center;
+	height: 38px;
+	overflow: hidden;
+	margin: 10px 0 0 0px;
+	padding: 0 38px;
+	outline: none;
+	border: 10;
+	font: 300 15px/39px 'Open Sans', Helvetica, Arial, sans-serif;
+	text-decoration: none;
+	color: #fff;
+	cursor: pointer;
+}
+
+
+.TextoInfoExamen{
+}
+
+.TextoInfoExamen .button {
+	background-color: #D17938;
+	float:center;
+	height: 39px;
+	overflow: hidden;
+	margin: 1px 0 0 0px;
+	padding: 3 px;
+	outline: none;
+	border: 0;
+	font: 300 15px/39px 'Open Sans', Helvetica, Arial, sans-serif;
+	text-decoration: none;
+	color: #fff;
+	cursor: pointer;
+	width: 365px;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Diseño de las caja de texto 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+/*
+input[type="text"],input[type="Password"] {
+	padding: 9px;
+	width: 90%;
+	font-size: 1.1em;
+	margin: 0px 0px;
+	border: 2px solid#EAEEF1;
+	color: #666666;
+	background:#EAEEF1;
+	font-family: 'Open Sans', sans-serif;
+	font-weight:600;
+	margin-left: 0px;
+	outline:none;
+	-webkit-transition: all 0.3s ease-out;
+	-moz-transition: all 0.3s ease-out;
+	-ms-transition: all 0.3s ease-out;
+	-o-transition: all 0.3s ease-out;
+	transition: all 0.3s ease-out;
+}
+input[type="text"]:hover,input[type="Password"]:hover,#active{
+	background:#fff;
+	border:2px solid #609EC3;
+	outline:none;
+}
+
+*/
+
+
+
 .tablaLugarVotacion {
 	float: left;
 	width: 530px;
@@ -2116,3 +2387,5 @@ background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
 .negrita{
    font-weight: bold;
 }
+
+

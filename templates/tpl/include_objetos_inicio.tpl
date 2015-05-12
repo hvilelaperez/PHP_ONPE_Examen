@@ -10,6 +10,12 @@
         <link href="css/style.css" rel="stylesheet" type="text/css" media="print"/>
         <link href="css/stylecountdown.css" rel="stylesheet" type="text/css" media="print"/>
         <script type="text/javascript" src="javascript/includes.js" ></script>
+		<script language="javascript" type="text/javascript" src="javascript/scripts_captcha/funciones.js" ></script>
+		<script language="javascript" type="text/javascript" src="javascript/scripts_captcha/ajax.js"></script>
+		{*<script language="javascript" type="text/javascript" src="javascript/scripts_captcha/jquery.uploadify-3.1.min.js"></script>*}
+
+
+
         <!--[if IE]>
         <link href="css/style_ie.css" rel="stylesheet" type="text/css" media="screen"/>
         <![endif]-->

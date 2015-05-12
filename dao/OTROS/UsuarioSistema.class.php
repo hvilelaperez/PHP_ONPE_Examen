@@ -1,4 +1,6 @@
 <?php
+require_once ("librerias/securimage/securimage.php");
+//init_set('display_errors',1)
 
 class UsuarioSistema extends core {
 
@@ -178,6 +180,16 @@ class UsuarioSistema extends core {
 	
 	public function ValidarLogin($params) {
 
+	   $captcha = $params['cpt'];
+                                                                              
+	   $securimage = new Securimage();
+	   if ($securimage->check($captcha) == false)
+	   {              
+			$captcha_incorrecto = "S";
+			echo "captchaincorrecto_".$captcha_incorrecto;
+			return;
+	   }
+	
 		if ($params["dni"] == "adm")
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
@@ -237,6 +249,9 @@ class UsuarioSistema extends core {
 		}
 		
 	}
-	
+
+	public function limpiarDiv() {
+        echo "";
+    }	
 	
 }

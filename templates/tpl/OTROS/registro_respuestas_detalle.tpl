@@ -1,26 +1,21 @@
-Respuesta: <input id="txtNuevaRespuesta" type="text"><br>
-Orden: <input id="txtNuevaOrden" type="text"><br>
-¿Es respuesta correcta?: <input id="chkNuevaRespuestaCorrecta" type="checkbox"><br>
-<input type="button" value="Registrar" onclick="RegistrarRespuesta()">
-<br>
-	<table id="tblRespuestas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">
+	<table id="tblRespuestas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="50%">
 	<tr bgcolor="#5677A0">  
-		<td class="td-subinterio-chico "><label >Nro</label></td>
-		<td class="td-subinterio-chico "><label >RESPUESTA</label></td>
-		<td class="td-subinterio-chico "><label >ORDEN</label></td>
-		<td class="td-subinterio-chico "><label >CORRECTA</label></td>
-		<td class="td-subinterio-chico "><label >&nbsp;</label></td>
-		<td class="td-subinterio-chico "><label >&nbsp;</label></td>
+		<td width="5%" class="td-subinterio-chico "><label >Nro</label></td>
+		<td width="65%" class="td-subinterio-chico "><label >RESPUESTA</label></td>
+		<td width="5%" class="td-subinterio-chico "><label >ORDEN</label></td>
+		<td width="5%" class="td-subinterio-chico "><label >CORRECTA</label></td>
+		<td width="15%" class="td-subinterio-chico "><label >&nbsp;</label></td>
+		<td width="15%" class="td-subinterio-chico "><label >&nbsp;</label></td>
 	</tr>
 	{assign var=nro value=1}
 	{foreach key=key item=item from=$_respuestas}
 		<tr>
 			<td class="td-interio-Tb">{$nro}</td>
-			<td class="td-interio-Tb"><input id="txtRespuesta" type="text" class="txtRespuesta" value="{$item.NOMBRERESPUESTA}"></td>
-			<td class="td-interio-Tb"><input id="txtOrden" type="text" class="txtOrden" value="{$item.NUMEROORDENRESPUESTA}"></td>
+			<td class="td-interio-Tb"><input id="txtRespuesta" type="text" class="txtRespuesta" style="width:340px;" value="{$item.NOMBRERESPUESTA}"></td>
+			<td class="td-interio-Tb"><input id="txtOrden" type="text" class="txtOrden" style="width:30px;" value="{$item.NUMEROORDENRESPUESTA}"></td>
 			<td class="td-interio-Tb"><input id="chkCorrecta" type="checkbox" class="chkCorrecta" {if $item.RESPUESTACORRECTA eq 1}checked{/if}></td>
-			<td class="td-interio-Tb"><input id="btnactualizar_{$item.IDOPCREG}" type="button" class="btnactualizar" value="Actualizar"></td>
-			<td class="td-interio-Tb"><input id="btneliminar_{$item.IDOPCREG}" type="button" class="btneliminar" value="Eliminar"></td>
+			<td class="td-interio-Tb"><button id="btnactualizar_{$item.IDOPCREG}" class="btnactualizar button1">Actualizar</button></td>
+			<td class="td-interio-Tb"><button id="btneliminar_{$item.IDOPCREG}" class="btneliminar button1">Eliminar</button></td>
 		</tr>
 		{assign var=nro value=$nro+1}
 	{/foreach}
@@ -95,12 +90,18 @@ Orden: <input id="txtNuevaOrden" type="text"><br>
 			e.preventDefault();
 			var idrespuesta = $(this).attr('id').split("_")[1];
 			if (confirm("Confirmar en eliminar la respuesta.")) {
-				getPageWeb ( '', 'OpcionesRpta', 'eliminarRespuesta', '', '&tipoProc=OTROS&idrespuesta='+idrespuesta);
+				getPageWeb ( '', 'OpcionesRpta', 'eliminarRespuesta', '', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val()+'&idrespuesta='+idrespuesta);
 				$(this).parent().parent().remove();
 			}
 		});
 		
 		function RegistrarRespuesta() {
+			if ($("#cdgoPregunta").val()=="")
+			{
+				alert("Por favor seleccione la pregunta");
+				return;
+			}
+			
 			ValidarUnaRespuestaCorrecta();
 			var CantidadCheckNuevaMarcado = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;;
 			if (($("#hdnmsg").val()==1) && (CantidadCheckMarcados()+(CantidadCheckNuevaMarcado)>1))
@@ -124,6 +125,3 @@ Orden: <input id="txtNuevaOrden" type="text"><br>
 		}
 		
 	</script>
-</div>
-</body>
-</html>
