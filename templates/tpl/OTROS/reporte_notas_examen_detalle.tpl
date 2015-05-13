@@ -14,7 +14,7 @@
 		<td class="td-interio-Tb"><label > {$item.NOMBRE} {{$item.APELLIDO}} </label></td>
 		<td class="td-interio-Tb"><label > {$item.TOTALPUNTOS} </label></td>
 		<td class="td-interio-Tb"><label > {$item.ESTADO} </label></td>
-		<td class="td-interio-Tb"><label ><a id="{$item.IDPOSREG}" class="lnkDetalle" href="#">Detalle</a></label></td>
+		<td class="td-interio-Tb"><label ><button id="{$item.IDPOSREG}" class="lnkDetalle button1" href="#">Detalle</button></label></td>
 	</tr>
 	{/foreach}
 	</table>

@@ -72,7 +72,7 @@
 					
 					<tr>
                         <td class="td-subinterio-Tb ">13</td>
-                        <td class="td-interio-left-min ">Encontrará cinco (05) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar GUARDAR y SUBIR, antes de cambiar de página.</td>
+                        <td class="td-interio-left-min ">Encontrará cuatro (04) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar GUARDAR y SUBIR, antes de cambiar de página.</td>
                     </tr>
 
                 </table>
