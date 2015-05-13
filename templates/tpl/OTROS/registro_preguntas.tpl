@@ -1,5 +1,5 @@
 <div class="wrap_contenido">
-	Pregunta: <input id="txtNuevaPregunta" type="text"><button class="button1" onclick="RegistrarPregunta()">Registrar</button>
+	Pregunta: <input id="txtNuevaPregunta" type="text" maxlength="800"><button class="button1" onclick="RegistrarPregunta()">Registrar</button>
 	<br>
 	<div id="dvPreguntasDetalle">
 		<table id="tblPreguntas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">

@@ -140,9 +140,9 @@ class ExamenPostulante extends core
 		$this->getDb()->Execute($sqlUpdate);
 		
 		
-		$this->getSmarty()->assign( "idpostulante",$hdnPos);
+		/*$this->getSmarty()->assign( "idpostulante",$hdnPos);
 		$retorna = $this->getSmarty()->fetch( "OTROS/fin_examen.tpl", $cache_id );
-		echo $retorna;
+		echo $retorna;*/
 	}
 	
 	public function getReporteNotasExamen($params) {

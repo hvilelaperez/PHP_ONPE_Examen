@@ -1,5 +1,4 @@
 <?php
-require_once 'resumen_detalle_otros.class.php';
 
 class Preguntas extends core {
 

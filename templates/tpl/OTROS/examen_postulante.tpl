@@ -104,6 +104,23 @@ function Anterior() {
 	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
+  
+  	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
+
+	$.ajax({
+            type: "POST",
+            url: "ajax.php",
+            cache: false,
+            data: datax,
+            async:false,
+            success: function(data, textStatus) {
+                if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
+			   {
+					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
+																																																															location.href="/EXAMEN2015/";
+			   }
+            }
+    });
 
   if (indiceBloque != 1)
   {
@@ -127,6 +144,24 @@ function Siguiente() {
 	return;
   }
 
+	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
+
+	$.ajax({
+            type: "POST",
+            url: "ajax.php",
+            cache: false,
+            data: datax,
+            async:false,
+            success: function(data, textStatus) {
+                if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
+			   {
+					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
+																																																															location.href="/EXAMEN2015/";
+			   }
+            }
+    });
+  
+  
   if (indiceBloque != 13)
   {
 	getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
@@ -149,12 +184,31 @@ function TerminarExamen() {
 	return;
   }
 
-   getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+			  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+			  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+			  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+			  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
+
+$.ajax({
+            type: "POST",
+            url: "ajax.php",
+            cache: false,
+            data: 	datax,
+			async: false,
+            success: function(data, textStatus) {
+				alert("Se agradece por su participación");
+				location.href="/EXAMEN2015";
+            }
+        });
+
+  
+   /*getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
   '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
   '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
   '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
   '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());*/
 
 }
 

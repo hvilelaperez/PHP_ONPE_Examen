@@ -49,10 +49,19 @@ class OpcionesRpta extends core
 	
 		$this->ValidarUnaRespuestaCorrectaxPregunta($params["idpregunta"]);
 	
+		$idpregunta = $params["idpregunta"];
 		$idrespuesta = $params["idrespuesta"];
 		$numeroordenrespuesta = $params["numeroordenrespuesta"];
 		$respuestacorrecta = $params["respuestacorrecta"];
 		$respuesta = str_replace("$"," ",$params["respuesta"]);
+
+		// poner todos a cero respuesta correcta por pregunta
+		$sqlUpdate = "UPDATE OPCIONESRPTA SET 
+						RESPUESTACORRECTA = 0 
+					WHERE idPreReg = ".$idpregunta;
+		
+		// asginar respuesta correcta
+		$this->getDb()->Execute($sqlUpdate);
 		
 		$sqlUpdate = "UPDATE OPCIONESRPTA SET 
 						NOMBRERESPUESTA = '".$respuesta."', 

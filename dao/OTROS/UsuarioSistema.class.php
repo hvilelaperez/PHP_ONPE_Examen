@@ -248,8 +248,114 @@ class UsuarioSistema extends core {
 			return;
 		}
 		
+		// Se valida conexiones si es diferente de adm
+		if ($params["dni"] != "adm")
+			$this->ValidarUsuarioBaseDatos($params, $usuario);
+		
 	}
 
+	public function ValidarUsuarioBaseDatos($params, $usuario)
+   {
+      
+      
+      /* Validar la session del usuario de forma manual
+      // Primero se debe verificar si el usuario tiene el archivo tmponpe2015.xml para verificar 
+      // el numero de conexion que tuvo en su momento */
+      
+      //$rutatmp = sys_get_temp_dir();
+      //var_dump(split("=",$_SERVER["HTTP_COOKIE"]));exit;
+      
+      $arrcookie = split("=", $_SERVER["HTTP_COOKIE"]);
+      $ses_id    = $arrcookie[1];
+      
+      //echo 'Archivo ' .$ses_id ." ".  $rutatmp."tmponpe2015.xml";
+      // Ahora se debera buscar en la base de datos, si no lo encuentra se debera desactivar todos los registros        
+      $sqlUsuarioSession = "Select idusuario, sessiononpe 
+                                                        from Usuario_Conecta 
+                                                        where idusuario = " . $usuario[0]["IDUSUARIO"] . " 
+                                                        and activo = 1
+                                                        and sessiononpe = '" . $ses_id . "'";
+      
+      //echo $sqlUsuarioSession;    
+      
+      $rsUsuarioSession = $this->getDb()->Execute($sqlUsuarioSession);
+      
+      // Pregunta si la variable tiene valor que todo del archivo de la maquina del usuario
+      
+      if ($rsUsuarioSession->RecordCount() == 0) {
+        
+         $sqlUsuarioActivo = "Select count(*) as CntConexiones, idusuario
+                                                from Usuario_Conecta where idusuario = " . $usuario[0]["IDUSUARIO"] . " and activo = 1 group by idusuario";
+         $rsUsuarioActivo  = $this->getDb()->Execute($sqlUsuarioActivo);
+        
+         if ($rsUsuarioActivo->RecordCount()) {
+            
+            // Solo se debe cambiar el campo de activo
+            $sqlUpdate = "Update Usuario_Conecta set activo = 0 where idusuario = " . $usuario[0]["IDUSUARIO"] . " ";
+            $this->getDb()->Execute($sqlUpdate);
+            
+            $Desconecta_Usuario = "N";
+            echo "desconectausuario_" . $Desconecta_Usuario;
+            return;
+
+            
+         } else {
+            //No existe la session, eliminar todo
+            //$sqlDelete = "Delete Usuario_Conecta where idusuario = ".$usuario[0]["IDUSUARIO"]." ";
+            //$this->getDb()->Execute($sqlDelete);
+            
+            // Solo se debe cambiar el campo de activo
+            $sqlUpdate = "Update Usuario_Conecta set activo = 0 where idusuario = " . $usuario[0]["IDUSUARIO"] . " ";
+            $this->getDb()->Execute($sqlUpdate);
+            
+            // Se procede a crear una nueva session
+            $ses_id    = session_id();
+            $sqlInsert = "INSERT INTO Usuario_Conecta (idusuario, fecharegistro, conexion, sessiononpe) 
+                                    VALUES('" . $usuario[0]["IDUSUARIO"] . "',systimestamp,1,'" . $ses_id . "')";
+            $this->getDb()->Execute($sqlInsert);
+            
+            $Desconecta_Usuario = "S";
+            echo "desconectausuario_" . $Desconecta_Usuario;
+            return;
+         }
+        
+      }
+      
+      else {
+         $Desconecta_Usuario = "S";
+         echo "desconectausuario_" . $Desconecta_Usuario;
+         return;
+        
+      }
+      
+   }
+
+   
+   public function ValidarUsuarioActivo($params)
+   {
+
+      $arrcookie = split("=", $_SERVER["HTTP_COOKIE"]);
+      $ses_id    = $arrcookie[1];
+      
+      //echo 'Archivo ' .$ses_id ." ".  $rutatmp."tmponpe2015.xml";
+      // Ahora se debera buscar en la base de datos, si no lo encuentra se debera desactivar todos los registros        
+      $sqlUsuarioSession = "Select idusuario, sessiononpe 
+                                                        from Usuario_Conecta 
+                                                        where activo = 1
+                                                        and sessiononpe = '" . $ses_id . "'";
+      //echo $sqlUsuarioSession;    
+      $rsUsuarioSession  = $this->getDb()->Execute($sqlUsuarioSession);
+      
+      // Pregunta si la variable tiene valor que todo del archivo de la maquina del usuario
+      
+      if ($rsUsuarioSession->RecordCount() == 0) {
+         $Session_Activa = "N";
+         echo "sessionactiva_" . $Session_Activa;
+         return;
+      }
+   }
+
+	
 	public function limpiarDiv() {
         echo "";
     }	

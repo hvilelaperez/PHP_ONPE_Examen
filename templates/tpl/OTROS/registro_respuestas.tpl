@@ -8,7 +8,7 @@
 		</select>
 
 	</div>
-	Respuesta: <input id="txtNuevaRespuesta" type="text" style="width:340px;"><br>
+	Respuesta: <input id="txtNuevaRespuesta" maxlength="100" type="text" style="width:340px;"><br>
 	Orden: <input id="txtNuevaOrden" type="text"><br>
 	¿Es respuesta correcta?: <input id="chkNuevaRespuestaCorrecta" type="checkbox"><br>
 	<button class="button1" onclick="RegistrarRespuesta()">Registrar</button>
@@ -30,6 +30,11 @@
 			}
 			else
 				getPageWeb ( '', 'UsuarioSistema', 'limpiarDiv', 'dvRespuestasDetalle', '&tipoProc=OTROS' );
+				
+			$("#txtNuevaRespuesta").val("");
+			$("#txtNuevaOrden").val("");
+			$("#chkNuevaRespuestaCorrecta").attr("checked",false);
+			$("#txtNuevaRespuesta").focus;
 		}
 	
 	</script>

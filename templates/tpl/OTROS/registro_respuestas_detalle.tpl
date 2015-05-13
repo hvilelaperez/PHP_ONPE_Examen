@@ -11,7 +11,7 @@
 	{foreach key=key item=item from=$_respuestas}
 		<tr>
 			<td class="td-interio-Tb">{$nro}</td>
-			<td class="td-interio-Tb"><input id="txtRespuesta" type="text" class="txtRespuesta" style="width:340px;" value="{$item.NOMBRERESPUESTA}"></td>
+			<td class="td-interio-Tb"><input id="txtRespuesta" type="text" class="txtRespuesta" maxlength="100" style="width:340px;" value="{$item.NOMBRERESPUESTA}"></td>
 			<td class="td-interio-Tb"><input id="txtOrden" type="text" class="txtOrden" style="width:30px;" value="{$item.NUMEROORDENRESPUESTA}"></td>
 			<td class="td-interio-Tb"><input id="chkCorrecta" type="checkbox" class="chkCorrecta" {if $item.RESPUESTACORRECTA eq 1}checked{/if}></td>
 			<td class="td-interio-Tb"><button id="btnactualizar_{$item.IDOPCREG}" class="btnactualizar button1">Actualizar</button></td>
@@ -48,6 +48,10 @@
 				
 					getPageWeb ( '', 'OpcionesRpta', 'actualizarRespuesta', '', '&tipoProc=OTROS&idrespuesta='+idrespuesta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta+'&idpregunta='+idpregunta);
 					getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
+					$("#txtNuevaRespuesta").val("");
+					$("#txtNuevaOrden").val("");
+					$("#chkNuevaRespuestaCorrecta").attr("checked",false);
+					$("#txtNuevaRespuesta").focus;
 				}
 			} 
 		});
@@ -80,10 +84,17 @@
 		}
 		
 		function CantidadCheckMarcados() {
+			var CantidadCheckNuevaMarcado = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;;
 			var searchChecksIDs = $('input:checked').map(function(){
 							return $(this).val();
 							});
-			return searchChecksIDs.length;
+			var resultado = searchChecksIDs.length;
+			if (resultado==0) 
+				return resultado;
+			else
+				resultado=resultado-CantidadCheckNuevaMarcado;
+				
+			return resultado;
 		}
 		
 		$( ".btneliminar" ).click(function(e) {
@@ -92,10 +103,15 @@
 			if (confirm("Confirmar en eliminar la respuesta.")) {
 				getPageWeb ( '', 'OpcionesRpta', 'eliminarRespuesta', '', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val()+'&idrespuesta='+idrespuesta);
 				$(this).parent().parent().remove();
+				$("#txtNuevaRespuesta").val("");
+				$("#txtNuevaOrden").val("");
+				$("#chkNuevaRespuestaCorrecta").attr("checked",false);
+				$("#txtNuevaRespuesta").focus;
 			}
 		});
 		
 		function RegistrarRespuesta() {
+		
 			if ($("#cdgoPregunta").val()=="")
 			{
 				alert("Por favor seleccione la pregunta");
@@ -104,7 +120,9 @@
 			
 			ValidarUnaRespuestaCorrecta();
 			var CantidadCheckNuevaMarcado = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;;
-			if (($("#hdnmsg").val()==1) && (CantidadCheckMarcados()+(CantidadCheckNuevaMarcado)>1))
+			//alert($("#hdnmsg").val()+' '+(CantidadCheckMarcados()+CantidadCheckNuevaMarcado));
+			//alert(CantidadCheckMarcados()+' '+CantidadCheckNuevaMarcado);
+			if (($("#hdnmsg").val()==1) && ((CantidadCheckMarcados()+CantidadCheckNuevaMarcado)>1))
 				alert("Solo una respuesta de la pregunta es considerada correcta");
 			else
 			{
@@ -119,6 +137,8 @@
 					getPageWeb ( '', 'OpcionesRpta', 'registrarRespuesta', '', '&tipoProc=OTROS&idpregunta='+idpregunta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta);
 					getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
 					$("#txtNuevaRespuesta").val("");
+					$("#txtNuevaOrden").val("");
+					$("#chkNuevaRespuestaCorrecta").attr("checked",false);
 					$("#txtNuevaRespuesta").focus;
 				}
 			}

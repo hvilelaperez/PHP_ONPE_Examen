@@ -69,11 +69,13 @@ h9 {
   color: #CA2D11;
 	
 }
-
+/*
 input[type=radio] {
     padding-left:5px;
     padding-right:5px;
     border-radius:15px;
+	border: double 2px #81A7DA;
+	background-color: #F5F5F9;
 
     -webkit-appearance:button;
 
@@ -96,7 +98,7 @@ input[type=radio]:checked {
 
 input[type=radio]:hover {
     box-shadow:0px 0px 10px #1300ff;
-}
+}*/
 
 
 .tdPreg1{
@@ -941,7 +943,7 @@ td, th {
 
 
 .contPrincipal{
-	width:790px; 
+	width:790px;
 	background-color:#FFFFFF;
 	padding-bottom:0px;
 	
@@ -998,7 +1000,7 @@ td, th {
 	margin: 1px 0 0 0px;
 	padding: 3 px;
 	outline: none;
-	border: 0;
+	border: 20;
 	font: 300 15px/39px 'Open Sans', Helvetica, Arial, sans-serif;
 	text-decoration: none;
 	color: #fff;

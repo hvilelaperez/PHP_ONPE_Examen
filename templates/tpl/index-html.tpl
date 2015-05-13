@@ -12,8 +12,8 @@
 						
 						    <div class="dvLogueocss">
 								<div id="dvLogueo">
-									<h7>DNI: </h7><input id="txtDni" type=text value="adm"><br>
-									<h7>Contraseña: </h7><input id="txtContrasena" type="password" value="1"><br>
+									<h7>DNI: </h7><input id="txtDni" type=text value=""><br>
+									<h7>Contraseña: </h7><input id="txtContrasena" type="password" value=""><br>
 									<h7>CUP: </h7><input id="txtCup" type="text" value=""><br>
 									<br>
 									<img id="siimage" src="librerias/securimage/securimage_show.php?sid=0.967686291619039" alt="CAPTCHA Image" align="left" /> 
@@ -31,9 +31,9 @@
 							<br><br>
 							
 							<div class="TextoInfoExamen">
-								<button onclick="javascript:popUp2 ( 'infoexamen.html' )" class="button" >Verificar Información previa al Examen</button>
+								<button onclick="javascript:popUp2 ( 'infoexamen.html' )" class="button" >Instrucciones del Examen</button>
 							<div>
-						
+						<br>
 						<div id="container">
 							<h8>El examen empezara en:</h8><br />
 							<h9><p id="time2" class="time"></p></h9>
@@ -109,10 +109,15 @@ $.ajax({
 				{
 					alert("El examen no ha iniciado");reloadCaptcha();$("#code").val("");return;
 				}
-				else if ((data.split("_")[0] == "usuarioterminoexamen_") && (data.split("_")[1] == "S"))
+				else if ((data.split("_")[0] == "usuarioterminoexamen") && (data.split("_")[1] == "S"))
 				{
 					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#code").val("");return;
 				}
+				else if ((data.split("_")[0] == "desconectausuario") && (data.split("_")[1] == "N"))
+			    {
+				    alert("El sistema a detectado otro usuario conectado. Se procedera a desconectar al usuario anterior. Ingrese nuevamente");reloadCaptcha();$("#code").val("");return;
+			    }
+
 				
 				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&contrasena='+document.getElementById("txtContrasena").value);
             }
