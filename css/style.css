@@ -186,7 +186,26 @@ td, th {
   text-align: left; 
 }
 
+table#tblLogueo { 
+  width: 100%; 
+  border-collapse: collapse; 
+}
+/* Zebra striping */
+table#tblLogueo tr:nth-of-type(odd) { 
+  background: white; 
+}
 
+table#tblLogueo td { 
+  padding: 6px; 
+  border: 0px solid #ccc; 
+  text-align: left; 
+}
+
+table#tblLogueo td { 
+  padding: 6px; 
+  border: 0px solid #ccc; 
+  text-align: left; 
+}
 
 .clear{
 	clear:both;

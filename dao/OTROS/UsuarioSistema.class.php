@@ -7,7 +7,7 @@ class UsuarioSistema extends core {
 
 	public function Loguear($params) {
 		
-		if ($params["dni"] == "adm")
+		if ($params["dni"] == _USUARIO_ADM)
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
@@ -15,8 +15,9 @@ class UsuarioSistema extends core {
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
-			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
-		
+			WHERE GRUPOVOTACION ='".$params["grupovotacion"]."' AND Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+
+			
 		$rsUsuario = $this->getDb()->Execute($sql);
 
 		/*if ($rsUsuario->RecordCount()==0)
@@ -190,7 +191,7 @@ class UsuarioSistema extends core {
 			return;
 	   }
 	
-		if ($params["dni"] == "adm")
+		if ($params["dni"] == _USUARIO_ADM)
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
@@ -198,7 +199,7 @@ class UsuarioSistema extends core {
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
-			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+			WHERE GRUPOVOTACION='".$params["grupovotacion"]."' AND Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
 			
 		
 		$rsUsuario = $this->getDb()->Execute($sql);
@@ -221,16 +222,20 @@ class UsuarioSistema extends core {
 			echo "examencerrado_".$examen_cerrado;
 			return;
 		}
-		
-		//ValidarExamenIniciado
-		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
-		$dfechaHoraInicioExamen   = strtotime(_FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN);
 
-		if($dfechaHoraInicioExamen >= $dFechaHoraServidor)
+		//Validacion para usuario disntinto de administrado
+		if ($params["dni"]!=_USUARIO_ADM)
 		{
-			$examen_iniciado = "N";
-			echo "exameniniciado_".$examen_iniciado;
-			return;
+			//ValidarExamenIniciado
+			$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+			$dfechaHoraInicioExamen   = strtotime(_FECHA_INICIO_EXAMEN." "._HORA_INICIO_EXAMEN);
+
+			if($dfechaHoraInicioExamen >= $dFechaHoraServidor)
+			{
+				$examen_iniciado = "N";
+				echo "exameniniciado_".$examen_iniciado;
+				return;
+			}
 		}
 		
 		//ValidarPostulanteTerminoExamen
@@ -249,7 +254,7 @@ class UsuarioSistema extends core {
 		}
 		
 		// Se valida conexiones si es diferente de adm
-		if ($params["dni"] != "adm")
+		if ($params["dni"] != _USUARIO_ADM)
 			$this->ValidarUsuarioBaseDatos($params, $usuario);
 		
 	}

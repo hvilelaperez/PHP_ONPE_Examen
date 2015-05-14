@@ -66,6 +66,7 @@
 				cache: false,
 				data: 	datax,
 				async: false,
+				error: function() { alert( "Servicio de red no disponible." );  },
 				success: function(data, textStatus) {
 					if (data.split("_")[1] == "S")
 					{
@@ -118,6 +119,12 @@
 				return;
 			}
 			
+			if ({$_respuestas|count}==4)
+			{
+				alert("Solo puede registrarse hasta 4 respuestas");
+				return;
+			}
+			
 			ValidarUnaRespuestaCorrecta();
 			var CantidadCheckNuevaMarcado = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;;
 			//alert($("#hdnmsg").val()+' '+(CantidadCheckMarcados()+CantidadCheckNuevaMarcado));
@@ -133,7 +140,6 @@
 					var numeroordenrespuesta = $("#txtNuevaOrden").val();
 					var respuestacorrecta = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;
 				
-					
 					getPageWeb ( '', 'OpcionesRpta', 'registrarRespuesta', '', '&tipoProc=OTROS&idpregunta='+idpregunta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta);
 					getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
 					$("#txtNuevaRespuesta").val("");

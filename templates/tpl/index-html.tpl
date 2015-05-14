@@ -12,9 +12,24 @@
 						
 						    <div class="dvLogueocss">
 								<div id="dvLogueo">
-									<h7>DNI: </h7><input id="txtDni" type=text value=""><br>
-									<h7>Contraseña: </h7><input id="txtContrasena" type="password" value=""><br>
-									<h7>CUP: </h7><input id="txtCup" type="text" value=""><br>
+									<table id="tblLogueo" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td><h7>DNI:</h7></td><td><input id="txtDni" type=text value="" maxlength="8" class="camponumerico" style="width:70px" pattern="[0-9]{8}"></td>
+									</tr>
+									<tr><td colspan="2">&nbsp;</td></tr>
+									<tr>
+										<td><h7>Contraseña: </h7></td><td><input id="txtContrasena" type="password" value="" style="width:70px"></td>
+									</tr>
+									<tr><td colspan="2">&nbsp;</td></tr>
+									<tr>
+										<td><h7>CUP:</h7></td><td><input id="txtCup" type="text" value="" maxlength="6" class="camponumerico" style="width:70px"></td>
+									</tr>
+									<tr><td colspan="2">&nbsp;</td></tr>
+									<tr>
+										<td><h7>Grupo de Votación: </h7></td><td><input id="txtGrupoVotacion" type="text" value="" maxlength="6" class="camponumerico" style="width:70px"></td>
+									</tr>
+									<tr><td colspan="2">&nbsp;</td></tr>
+									</table>
 									<br>
 									<img id="siimage" src="librerias/securimage/securimage_show.php?sid=0.967686291619039" alt="CAPTCHA Image" align="left" /> 
 									<a tabindex="-1" style="border-style: none;" href="#" title="Refrescar Imagen" onClick="document.getElementById('siimage').src = 'librerias/securimage/securimage_show.php?sid=' + Math.random(); this.blur(); return false">
@@ -35,7 +50,7 @@
 							<div>
 						<br>
 						<div id="container">
-							<h8>El examen empezara en:</h8><br />
+							<h8>El examen empezará en:</h8><br />
 							<h9><p id="time2" class="time"></p></h9>
 							<br></br>						</div>
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
@@ -77,13 +92,14 @@
     </div>
 <script>
 
-$("#txtDni").focus();
+document.getElementById("txtDni").focus();
 
 function Loguear() {
 
 var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarLogin"+
 				"&cpt="+$("#code").val()+"&cup="+document.getElementById('txtCup').value+ 
 				"&dni="+document.getElementById('txtDni').value+ 
+				"&grupovotacion="+document.getElementById('txtGrupoVotacion').value+ 
 				"&contrasena="+document.getElementById('txtContrasena').value;
 
 $.ajax({
@@ -91,11 +107,12 @@ $.ajax({
             url: "ajax.php",
             cache: false,
             data: 	datax,
+			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
 			
                 if ((data.split("_")[0] == "captchaincorrecto") && (data.split("_")[1] == "S"))
 				{
-					alert("El Captcha ingresado el inválido");reloadCaptcha();$("#code").val("");return;
+					alert("El Captcha ingresado es incorrecto");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
 				{
@@ -119,13 +136,30 @@ $.ajax({
 			    }
 
 				
-				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&contrasena='+document.getElementById("txtContrasena").value);
+				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&grupovotacion='+document.getElementById("txtGrupoVotacion").value+'&contrasena='+document.getElementById("txtContrasena").value);
             }
         });
 
 
 }
 
+    /*$(".camponumerico").keydown(function (e) {
+        // Allow: backspace, delete, tab, escape, enter
+        if ($.inArray(e.keyCode, [8, 9, 27, 13, 110]) !== -1 ||
+             // Allow: Ctrl+A, Command+A
+            (e.keyCode == 65 && ( e.ctrlKey === true || e.metaKey === true ) ) || 
+             // Allow: home, end, left, right, down, up
+            (e.keyCode >= 35 && e.keyCode <= 40)) {
+                 // let it happen, don't do anything
+                 return;
+        }
+        // Ensure that it is a number and stop the keypress
+        if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+            e.preventDefault();
+        }
+    });*/
+	
+	
 </script>
 
 </body>

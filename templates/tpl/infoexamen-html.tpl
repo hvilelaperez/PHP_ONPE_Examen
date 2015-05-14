@@ -30,7 +30,7 @@
                     <tr>
                         <td class="td-subinterio-Tb ">4</td>
                         
-                        <td class="td-interio-left-min ">El valor de cada respuesta correcta es de: 2 puntos.</td>
+                        <td class="td-interio-left-min ">El valor de cada respuesta correcta es de: <b><u>2 puntos</u></b>.</td>
                     </tr>
                     <tr>
                         <td class="td-subinterio-Tb ">5</td>
@@ -39,16 +39,16 @@
                     <tr>
                         <td class="td-subinterio-Tb ">6</td>
                         
-                        <td class="td-interio-left-min ">La nota mínima aprobatoria del examen de conocimientos es de: 52 puntos (26 preguntas con la respuesta correcta).</td>
+                        <td class="td-interio-left-min ">La nota mínima aprobatoria del examen de conocimientos es de: <b><u>52 puntos</u></b> (26 preguntas con la respuesta correcta).</td>
                     </tr>
                     <tr>
                         <td class="td-subinterio-Tb ">7</td>
                         
-                        <td class="td-interio-left-min ">La nota máxima aprobatoria del examen de conocimientos es de: 100 puntos..</td>
+                        <td class="td-interio-left-min ">La nota máxima aprobatoria del examen de conocimientos es de: <b><u>100 puntos</u></b>.</td>
                     </tr>
                     <tr>
                         <td class="td-subinterio-Tb ">8</td>
-                        <td class="td-interio-left-min ">Tiempo de duración del examen de conocimientos: 60 minutos.</td>
+                        <td class="td-interio-left-min ">Tiempo de duración del examen de conocimientos: <b><u>60 minutos</u></b>.</td>
                     </tr>
                     <tr>
                         <td class="td-subinterio-Tb ">9</td>
@@ -57,12 +57,12 @@
 
 					<tr>
                         <td class="td-subinterio-Tb ">10</td>
-                        <td class="td-interio-left-min ">Usted encontrará una página de BIENVENIDA, en donde se le indicará los pasos a seguir antes de iniciar su exámen de Conocimientos, ésta página se abrirá de 10:30 hrs. á 11:00 hrs</td>
+                        <td class="td-interio-left-min ">Usted encontrará una página de BIENVENIDA, en donde se le indicará los pasos a seguir antes de iniciar su examen de Conocimientos, esta página se abrirá de 10:30 hrs. a 11:00 hrs</td>
                     </tr>
 					
 					<tr>
                         <td class="td-subinterio-Tb ">11</td>
-                        <td class="td-interio-left-min ">El exámen de Conocimientos se inicia a las 11:00 hrs. y culmina indefectiblemente a las 12:00 hrs. (sin ampliación de plazo).</td>
+                        <td class="td-interio-left-min ">El examen de Conocimientos se inicia a las 11:00 hrs. y culmina indefectiblemente a las 12:00 hrs. (sin ampliación de plazo).</td>
                     </tr>
 					
 					<tr>

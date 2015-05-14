@@ -2,6 +2,7 @@
 <tr><td colspan="7">POSTULANTE: {$_reporte_comision[0].NOMBRE} {$_reporte_comision[0].APELLIDO}<br>
 DNI: {$_reporte_comision[0].DNI}<br>
 CUP: {$_reporte_comision[0].CUP}</td></tr>
+GRUPO VOTACION: {$_reporte_comision[0].GRUPOVOTACION}</td></tr>
 <tr><td colspan="7">&nbsp;</td></tr>
 <tr bgcolor="#5677A0">  
 	<td  class="td-subinterio-chico "><label >#</label></td>

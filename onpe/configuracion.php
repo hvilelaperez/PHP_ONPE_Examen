@@ -33,8 +33,10 @@ define( "_DB_TIPO", "oci8" );
 
 define( "_DB_USUARIO", "DBEXAMEN" );
 define( "_DB_CLAVE", "DBEXAMEN" );
+define( "_USUARIO_ADM", "11111111" );
+define( "_MINIMO_NOTA_APROBATORIA", "52" );
 define( "_FECHA_INICIO_EXAMEN", "2015/05/13" );
-define( "_HORA_INICIO_EXAMEN", "10:30:00" );
+define( "_HORA_INICIO_EXAMEN", "16:30:00" );
 define( "_FECHA_LIMITE_EXAMEN", "2025/05/20" );
 define( "_HORA_LIMITE_EXAMEN", "18:28:00" );
 

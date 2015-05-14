@@ -18,7 +18,7 @@ El examen no ha iniciado.
 		
 		<div id="dvBloque{$bloquepregunta}">
 			<div id="container">
-				<h8>El examen terminara en:</h8>
+				<h8>El examen terminará en:</h8>
 				<h9><p id="time3" class="time"></p></h9>
 			</div>
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
@@ -90,7 +90,7 @@ El examen no ha iniciado.
 			<br>
 			<button onclick="TerminarExamen()" class="button"> Terminar Examen </button>
 			<br>
-			<h8>Página: {$bloquepregunta}</h8>
+			<h8>Página: {$bloquepregunta} de 13</h8>
 		</div>
 		  
 <script>
@@ -113,6 +113,7 @@ function Anterior() {
             cache: false,
             data: datax,
             async:false,
+			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
@@ -152,6 +153,7 @@ function Siguiente() {
             cache: false,
             data: datax,
             async:false,
+			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
@@ -183,32 +185,37 @@ function TerminarExamen() {
 	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
+  
+  if (confirm("Desea terminar el examen")) {
 
-var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-			  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-			  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-			  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-			  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
+		var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
 
-$.ajax({
-            type: "POST",
-            url: "ajax.php",
-            cache: false,
-            data: 	datax,
-			async: false,
-            success: function(data, textStatus) {
-				alert("Se agradece por su participación");
-				location.href="/EXAMEN2015";
-            }
-        });
+		$.ajax({
+					type: "POST",
+					url: "ajax.php",
+					cache: false,
+					data: 	datax,
+					async: false,
+					error: function() { alert( "Servicio de red no disponible." );  },
+					success: function(data, textStatus) {
+						alert("Se agradece por su participación");
+						location.href="/EXAMEN2015";
+					}
+				});
 
   
-   /*getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
-  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());*/
+	   /*getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+	  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());*/
+  
+  }
 
 }
 
