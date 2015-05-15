@@ -8,7 +8,7 @@ $.fn.countdown = function( method /*, options*/ ) {
 	var defaults = {
 			date: null,
 			updateTime: 1000,
-			htmlTemplate: "%d <span class='cd-time'>days</span> %h <span class='cd-time'>hours</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
+			htmlTemplate: "%d <span class='cd-time'>days</span> %h <span class='cd-time'>hours</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
 			minus: false,
 			onChange: null,
 			onComplete: null,
@@ -99,10 +99,8 @@ $.fn.countdown = function( method /*, options*/ ) {
 				diff,
 				extractSection = function( numSecs ) {
 					var amount;
-	
 					amount = floor( diff / numSecs );
 					diff -= amount * numSecs;
-					
 					return amount;
 				},
 				settings = $this.data("jcdData");
@@ -112,27 +110,65 @@ $.fn.countdown = function( method /*, options*/ ) {
 			}
 			
 			template = settings.htmlTemplate;
-			
 			now = dateNow( $this );
-			
 			date = settings.dateObj; //Date to countdown to
-			
 			date.setMilliseconds(0);
+
 			
-			timeLeft = ( settings.direction === "down" ) ? date.getTime() - now.getTime() : now.getTime() - date.getTime();
+			//var  ValMiliSec = now.getTime();
+			//timeLeft = ( settings.direction === "down" ) ? date.getTime() - now.getTime() : now.getTime() - date.getTime();
+			//timeLeft = ( settings.direction === "down" ) ? (date.getTime() - now.getTime()  -  20000000): now.getTime() - date.getTime();
+			//alert(444);
+			//alert(navigator.appName);
+			
+			
+			//alert(timeConstante);
+			
+			timeServer = new Date();
+			
+			//if ( timeServer>timeConstante)
+			//{
+				
+				
+			//}				
+			
+			/*
+			var is_chrome = navigator.userAgent.toLowerCase().indexOf('chrome') ;
+  			var nave = navigator.appName;
+			
+			
+			if (nave  == "Microsoft Internet Explorer")
+			{  
+				timeLeft = ( settings.direction === "down" ) ? (date.getTime() - now.getTime()  -  17999000): now.getTime() - date.getTime();
+			}
+			else if(is_chrome == -1)
+			{
+				timeLeft = ( settings.direction === "down" ) ? (date.getTime() - now.getTime()  ): now.getTime() - date.getTime();	
+			}
+			else
+			{
+				timeLeft = ( settings.direction === "down" ) ? (date.getTime() - now.getTime()  -  17999000): now.getTime() - date.getTime();
+			}
+			
+*/
+
+			timeLeft = ( settings.direction === "down" ) ? (date.getTime() - now.getTime()  ): now.getTime() - date.getTime();	
 			
 			diff = Math.round( timeLeft / 1000 );
-
+						
 			daysLeft = extractSection( secPerDay );			
+		
+			//document.write(secPerHr);
+
 			hrsLeft = extractSection( secPerHr );			
+			//document.write(hrsLeft);
+			
 			minsLeft = extractSection( secPerMin );
 			secLeft = extractSection( secPerSec );
 												
 			if( settings.yearsAndMonths ) {
-
 				//Add days back on so we can calculate years easier
 				diff += ( daysLeft * secPerDay );
-				
 				yearsLeft = extractSection( secPerYear );				
 				monthsLeft = extractSection( secPerMonth );				
 				daysLeft = extractSection( secPerDay );
@@ -141,17 +177,19 @@ $.fn.countdown = function( method /*, options*/ ) {
 			if( settings.weeks ) {
 				//Add days back on so we can calculate weeks easier				
 				diff += ( daysLeft * secPerDay );
-
 				weeksLeft = extractSection( secPerWeek );
 				daysLeft = extractSection( secPerDay );
 			}
-						
+			
 			//Assumes you are using dates within a month 
 			//as years and months aren't taken into account
+			
+			
 			if( settings.hoursOnly ) {
 				hrsLeft += daysLeft * 24;
 				daysLeft = 0;
 			}
+
 			
 			//Assumes you are only using dates in the near future 
 			//as years and months aren't taken into account
@@ -166,7 +204,10 @@ $.fn.countdown = function( method /*, options*/ ) {
 				secLeft += ( minsLeft * 60 );
 				daysLeft = hrsLeft = minsLeft = 0;
 			}
-						
+			
+
+			
+			
 			settings.yearsLeft = yearsLeft;
 			settings.monthsLeft = monthsLeft;
 			settings.weeksLeft = weeksLeft;
@@ -174,6 +215,8 @@ $.fn.countdown = function( method /*, options*/ ) {
 			settings.hrsLeft = hrsLeft;
 			settings.minsLeft = minsLeft;
 			settings.secLeft = secLeft;
+			
+			
 			
 			if( secLeft === 60 ) { 
 				secLeft = 0;
@@ -208,26 +251,47 @@ $.fn.countdown = function( method /*, options*/ ) {
 				}
 			}
 
-			if ( ( settings.direction === "down" && ( now < date || settings.minus ) ) || ( settings.direction === "up" && ( date < now || settings.minus )  ) ) {
+			
+																													//|| ( settings.direction === "up" && ( date < now || settings.minus )  )
+																													
+																													
+			//timeConstante < timeServer
+			
+			//alert(timeConstante); 
+			//alert(timeServer);
+																						
+			if ( ( settings.direction === "down" && ( now < date || settings.minus ) )  ) {
 							
 				time = time.replace( rDays, daysLeft ).replace( rHrs, hrsLeft ).replace( rMins, minsLeft ).replace( rSecs, secLeft );
 
 				//time = template.replace( rYears, yearsLeft ).replace( rMonths, monthsLeft ).replace( rWeeks, weeksLeft );
+				
 
+				//Cuando queden 10 segundos que muestre el mensaje informativo
+				
+				if ((daysLeft=="00") && (hrsLeft=="00") && (minsLeft=="09") && (secLeft=="59"))
+				{
+					alert("Le quedan 10 minutos para la culminación del examen.");
+				}				
+				
 				if ((daysLeft==="00") && (hrsLeft==="00") && (minsLeft==="00"))
-					time = secLeft+" <span class='cd-time'>sec</span>";
+					time = secLeft+" <span class='cd-time'>seg</span>";
 				else if ((daysLeft==="00") && (hrsLeft==="00") && (minsLeft!="00"))
-					time = minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>sec</span>";
+					time = minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
+				
 				else if ((daysLeft==="00") && (hrsLeft!="00") && (minsLeft!="00"))
-					time = hrsLeft+" <span class='cd-time'>horas</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>sec</span>";
+					time = hrsLeft+" <span class='cd-time'>horas</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
+				
 				else if ((daysLeft!="00") && (hrsLeft!="00") && (minsLeft!="00"))
-					time = daysLeft+" <span class='cd-time'>días</span> "+hrsLeft+" <span class='cd-time'>hours</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>sec</span>";
+					time = daysLeft+" <span class='cd-time'>días</span> "+hrsLeft+" <span class='cd-time'>hours</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
 				
 			} else {
 				time = template.replace( rDate, "00");
 				settings.hasCompleted = true;
 			}
-							
+			
+			
+			
 			$this.html( time ).trigger("change.jcdevt", [settings] ).trigger("countChange", [settings] );
 						
 			if ( settings.hasCompleted ) {

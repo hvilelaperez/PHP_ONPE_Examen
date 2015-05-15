@@ -14,7 +14,7 @@
 								<div id="dvLogueo">
 									<table id="tblLogueo" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td><h7>DNI:</h7></td><td><input id="txtDni" type=text value="" maxlength="8" class="camponumerico" style="width:70px" pattern="[0-9]{8}"></td>
+										<td><h7>DNI:</h7></td><td><input id="txtDni" type=text value="" maxlength="8" class="camponumerico" style="width:70px"></td>
 									</tr>
 									<tr><td colspan="2">&nbsp;</td></tr>
 									<tr>
@@ -53,12 +53,13 @@
 							<h8>El examen empezará en:</h8><br />
 							<h9><p id="time2" class="time"></p></h9>
 							<br></br>						</div>
+						{*
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
-						
+						*}
 						<script type="text/javascript">
 								$("#time2").countdown({
-									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
+									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
 									date: "{$fechaHoraInicial}",
 									yearsAndMonths: true,
 									
@@ -116,23 +117,23 @@ $.ajax({
 				}
 				else if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
 				{
-					alert("Datos de usuario no válido");reloadCaptcha();$("#code").val("");return;
+					alert("Datos de usuario no válido");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
 				{
-					alert("El examen se encuentra cerrado");reloadCaptcha();$("#code").val("");return;
+					alert("El examen se encuentra cerrado");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "exameniniciado") && (data.split("_")[1] == "N"))
 				{
-					alert("El examen no ha iniciado");reloadCaptcha();$("#code").val("");return;
+					alert("El examen no ha iniciado");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "usuarioterminoexamen") && (data.split("_")[1] == "S"))
 				{
-					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#code").val("");return;
+					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "desconectausuario") && (data.split("_")[1] == "N"))
 			    {
-				    alert("El sistema a detectado otro usuario conectado. Se procedera a desconectar al usuario anterior. Ingrese nuevamente");reloadCaptcha();$("#code").val("");return;
+				    alert("El sistema a detectado otro usuario conectado. Se procedera a desconectar al usuario anterior. Ingrese nuevamente");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 			    }
 
 				

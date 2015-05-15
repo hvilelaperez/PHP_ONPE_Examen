@@ -212,17 +212,21 @@ class UsuarioSistema extends core {
 			return;
 		}
 
-		//ValidarFechaHoraCierreExamen
-		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
-		$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
-
-		if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
+		//Validacion para usuario disntinto de administrado
+		if ($params["dni"]!=_USUARIO_ADM)
 		{
-			$examen_cerrado = "S";
-			echo "examencerrado_".$examen_cerrado;
-			return;
-		}
+			//ValidarFechaHoraCierreExamen
+			$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+			$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
 
+			if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
+			{
+				$examen_cerrado = "S";
+				echo "examencerrado_".$examen_cerrado;
+				return;
+			}
+		}
+		
 		//Validacion para usuario disntinto de administrado
 		if ($params["dni"]!=_USUARIO_ADM)
 		{

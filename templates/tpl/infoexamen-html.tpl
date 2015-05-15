@@ -15,7 +15,7 @@
                     <tr>
                         <td class="td-subinterio-Tb ">1</td>
                         
-                        <td class="td-interio-left-min ">El presente examen de conocimientos contiene un total de 50 preguntas. El mismo que ha sido diseñado para el Concurso Público para Coordinador de Local de Votación - CLV-  para las Elecciones Municipales Complementarias 2015. </td>
+                        <td class="td-interio-left-min ">1.	Antes de dar inicio al examen de conocimientos, sírvase leer bien las instrucciones.</td>
                     </tr>
                     <tr>
                         <td class="td-subinterio-Tb ">2</td>
@@ -75,6 +75,20 @@
                         <td class="td-interio-left-min ">Encontrará cuatro (04) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar GUARDAR y SUBIR, antes de cambiar de página.</td>
                     </tr>
 
+					<tr>
+                        <td class="td-subinterio-Tb ">14</td>
+                        <td class="td-interio-left-min ">Encontrará cinco (05) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar GUARDAR y SUBIR, antes de cambiar de página.</td>
+                    </tr>
+					
+					<tr>
+                        <td class="td-subinterio-Tb ">15</td>
+                        <td class="td-interio-left-min ">No se permite el uso de bibliografía, puesto que el tiempo de duración está medido para resolverlo sin consultar libros ni apuntes, ya que el tiempo correrá en forma regresiva.</td>
+                    </tr>
+					
+					<tr>
+                        <td class="td-subinterio-Tb ">16</td>
+                        <td class="td-interio-left-min ">No podrá excederse del tiempo programado.</td>
+                    </tr>
                 </table>
             </fieldset>
         </div>

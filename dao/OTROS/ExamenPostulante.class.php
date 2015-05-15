@@ -113,8 +113,8 @@ class ExamenPostulante extends core
 
 	public function TerminarExamenPostulante($params) {
 	
-		$objUsuarioSistema = new UsuarioSistema();
-		if ($objUsuarioSistema->ValidarFechaHoraCierreExamen()) return;
+		/*$objUsuarioSistema = new UsuarioSistema();
+		if ($objUsuarioSistema->ValidarFechaHoraCierreExamen()) return;*/
 	
 		$NombreBoton = $params["NombreBoton"];
 		$hdnBloquePregunta = $params["hdnBloquePregunta"];

@@ -19,14 +19,15 @@ El examen no ha iniciado.
 		<div id="dvBloque{$bloquepregunta}">
 			<div id="container">
 				<h8>El examen terminará en:</h8>
-				<h9><p id="time3" class="time"></p></h9>
+				<h9><p id="time2" class="time"></p></h9>
 			</div>
+			{*
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
-			
+			*}
 			<script type="text/javascript">
-					$("#time3").countdown({
-						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
+					$("#time2").countdown({
+						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
 						date: "{$fechaHoraCierre}",
 						yearsAndMonths: true,
 						
@@ -39,13 +40,25 @@ El examen no ha iniciado.
 						},
 						hoursOnly: false,
 						onComplete: function( event ) {
-							//$("#container").hide();
-							getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
-							  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-							  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-							  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-							  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-							  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+							$("#container").hide();
+								var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+											  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+											  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+											  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+											  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
+
+								$.ajax({
+											type: "POST",
+											url: "ajax.php",
+											cache: false,
+											data: 	datax,
+											async: false,
+											error: function() { alert( "Servicio de red no disponible." );  },
+											success: function(data, textStatus) {
+												alert("El tiempo de resolver el examen se ha terminado.");
+												location.href="/EXAMEN2015";
+											}
+										});
 						},
 						leadingZero: true
 					});
@@ -207,16 +220,9 @@ function TerminarExamen() {
 					}
 				});
 
-  
-	   /*getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
-	  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());*/
-  
+ 
   }
-
+  
 }
 
 function ValidarIngresoRadioButton()
