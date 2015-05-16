@@ -18,7 +18,7 @@
 									</tr>
 									<tr><td colspan="2">&nbsp;</td></tr>
 									<tr>
-										<td><h7>Contraseña: </h7></td><td><input id="txtContrasena" type="password" value="" style="width:70px"></td>
+										<td><h7>Password: </h7></td><td><input id="txtContrasena" type="password" value="" style="width:70px" maxlength="10"></td>
 									</tr>
 									<tr><td colspan="2">&nbsp;</td></tr>
 									<tr>
@@ -50,16 +50,16 @@
 							<div>
 						<br>
 						<div id="container">
-							<h8>El examen empezará en:</h8><br />
-							<h9><p id="time2" class="time"></p></h9>
+							<h8 id="h8exa">El examen empezará en:</h8><br />
+							<h9 id="h9exa"><p id="time1" class="time"></p></h9>
 							<br></br>						</div>
 						{*
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
 						*}
 						<script type="text/javascript">
-								$("#time2").countdown({
-									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
+								$("#time1").countdown({
+									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>min(s)</span> %s <span class='cd-time'>seg</span>",
 									date: "{$fechaHoraInicial}",
 									yearsAndMonths: true,
 									

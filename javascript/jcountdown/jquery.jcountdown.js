@@ -8,7 +8,7 @@ $.fn.countdown = function( method /*, options*/ ) {
 	var defaults = {
 			date: null,
 			updateTime: 1000,
-			htmlTemplate: "%d <span class='cd-time'>days</span> %h <span class='cd-time'>hours</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
+			htmlTemplate: "%d <span class='cd-time'>days</span> %h <span class='cd-time'>hours</span> %i <span class='cd-time'>min(s)</span> %s <span class='cd-time'>seg</span>",
 			minus: false,
 			onChange: null,
 			onComplete: null,
@@ -269,7 +269,7 @@ $.fn.countdown = function( method /*, options*/ ) {
 
 				//Cuando queden 10 segundos que muestre el mensaje informativo
 				
-				if ((daysLeft=="00") && (hrsLeft=="00") && (minsLeft=="09") && (secLeft=="59"))
+				if ((daysLeft=="00") && (hrsLeft=="00") && (minsLeft=="09") && (secLeft=="59") && (document.getElementById("time2")))
 				{
 					alert("Le quedan 10 minutos para la culminación del examen.");
 				}				
@@ -277,13 +277,13 @@ $.fn.countdown = function( method /*, options*/ ) {
 				if ((daysLeft==="00") && (hrsLeft==="00") && (minsLeft==="00"))
 					time = secLeft+" <span class='cd-time'>seg</span>";
 				else if ((daysLeft==="00") && (hrsLeft==="00") && (minsLeft!="00"))
-					time = minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
+					time = minsLeft+" <span class='cd-time'>min(s)</span> "+secLeft+" <span class='cd-time'>seg</span>";
 				
 				else if ((daysLeft==="00") && (hrsLeft!="00") && (minsLeft!="00"))
-					time = hrsLeft+" <span class='cd-time'>horas</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
+					time = hrsLeft+" <span class='cd-time'>horas</span> "+minsLeft+" <span class='cd-time'>min(s)</span> "+secLeft+" <span class='cd-time'>seg</span>";
 				
 				else if ((daysLeft!="00") && (hrsLeft!="00") && (minsLeft!="00"))
-					time = daysLeft+" <span class='cd-time'>días</span> "+hrsLeft+" <span class='cd-time'>hours</span> "+minsLeft+" <span class='cd-time'>mins</span> "+secLeft+" <span class='cd-time'>seg</span>";
+					time = daysLeft+" <span class='cd-time'>días</span> "+hrsLeft+" <span class='cd-time'>hours</span> "+minsLeft+" <span class='cd-time'>min(s)</span> "+secLeft+" <span class='cd-time'>seg</span>";
 				
 			} else {
 				time = template.replace( rDate, "00");

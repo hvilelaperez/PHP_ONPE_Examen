@@ -27,7 +27,7 @@ El examen no ha iniciado.
 			*}
 			<script type="text/javascript">
 					$("#time2").countdown({
-						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>seg</span>",
+						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>min(s)</span> %s <span class='cd-time'>seg</span>",
 						date: "{$fechaHoraCierre}",
 						yearsAndMonths: true,
 						
@@ -95,10 +95,10 @@ El examen no ha iniciado.
 			{/for}
 			
 			{if $bloquepregunta neq 1}
-			<button onclick="Anterior()" class="button"> &larr; Anterior </button>
+			<button id="btnAnterior" onclick="Anterior()" class="button"> &larr; Anterior </button>
 			{/if}
 			{if $bloquepregunta neq 13}
-			<button onclick="Siguiente()" class="button"> Siguiente &rarr; </button>
+			<button id="btnSiguiente" onclick="Siguiente()" class="button"> Siguiente &rarr; </button>
 			{/if}
 			<br>
 			<button onclick="TerminarExamen()" class="button"> Terminar Examen </button>
@@ -117,6 +117,8 @@ function Anterior() {
 	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
+  
+  document.getElementById("btnAnterior").disabled= true;
   
   	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
 
@@ -148,6 +150,9 @@ function Anterior() {
 	
 	indiceBloque--;
   }
+  
+  document.getElementById("btnAnterior").disabled= false;
+
 }
 
 function Siguiente() {
@@ -158,6 +163,8 @@ function Siguiente() {
 	return;
   }
 
+  document.getElementById("btnSiguiente").disabled= true;
+  
 	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
 
 	$.ajax({
@@ -189,6 +196,9 @@ function Siguiente() {
     indiceBloque++;
 
   }
+  
+  document.getElementById("btnSiguiente").disabled= false;
+
 }
 
 function TerminarExamen() {
