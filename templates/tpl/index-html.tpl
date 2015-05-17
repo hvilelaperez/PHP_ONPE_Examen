@@ -9,7 +9,6 @@
                 <div style="clear:both"></div>
                 <div class="contTitElecc">
 					<div id="dvDetalle">
-						
 						    <div class="dvLogueocss">
 								<div id="dvLogueo">
 									<table id="tblLogueo" border="0" cellspacing="0" cellpadding="0">
@@ -52,7 +51,8 @@
 						<div id="container">
 							<h8 id="h8exa">El examen empezará en:</h8><br />
 							<h9 id="h9exa"><p id="time1" class="time"></p></h9>
-							<br></br>						</div>
+							<br></br>						
+						</div>
 						{*
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
@@ -117,7 +117,7 @@ $.ajax({
 				}
 				else if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
 				{
-					alert("Datos de usuario no válido");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("Datos de usuario no válido. Revisar todos sus datos ingresados.");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
 				{

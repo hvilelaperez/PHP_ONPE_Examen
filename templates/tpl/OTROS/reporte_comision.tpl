@@ -1,13 +1,13 @@
 <table border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">
 <tr><td colspan="7">POSTULANTE: {$_reporte_comision[0].NOMBRE} {$_reporte_comision[0].APELLIDO}<br>
 DNI: {$_reporte_comision[0].DNI}<br>
-CUP: {$_reporte_comision[0].CUP}</td></tr>
+CUP: {$_reporte_comision[0].CUP}<br>
 GRUPO VOTACION: {$_reporte_comision[0].GRUPOVOTACION}</td></tr>
 <tr><td colspan="7">&nbsp;</td></tr>
 <tr bgcolor="#5677A0">  
 	<td  class="td-subinterio-chico "><label >#</label></td>
 	<td  class="td-subinterio-chico "><label >PREGUNTA</label></td>
-	<td  class="td-subinterio-chico "><label >OPCIÓN MARCADA</label></td>
+	<td  class="td-subinterio-chico "><label >OPCIÓNMARCADA</label></td>
 	<td  class="td-subinterio-chico "><label >RESPUESTA MARCADA</label></td>
 	<td  class="td-subinterio-chico "><label >PUNTOS</label></td>
 	<td  class="td-subinterio-chico "><label >OPCIÓN CORRECTA</label></td>

@@ -243,6 +243,7 @@ class ExamenPostulante extends core
         PosUsuario.cup,
         PosUsuario.Apellido,
         PosUsuario.nombre,
+	PosUsuario.grupovotacion,
         /*PgtasRptas.ordenpregunta as OrdenRealPregunta,*/
         ExaPostulan.ordenpregunta as OrdenPostuPregunta, 
         PgtasRptas.NombrePregunta as TextoPregunta,
