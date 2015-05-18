@@ -1,4 +1,4 @@
-	<table border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">
+	<table border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%" style="width:740px">
 	<tr bgcolor="#5677A0">  
 		<td class="td-subinterio-chico "><label >DNI</label></td>
 		<td class="td-subinterio-chico "><label >CUP</label></td>

@@ -1,4 +1,4 @@
-<table border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">
+<table border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%" style="width:740px">
 <tr><td colspan="7">POSTULANTE: {$_reporte_comision[0].NOMBRE} {$_reporte_comision[0].APELLIDO}<br>
 DNI: {$_reporte_comision[0].DNI}<br>
 CUP: {$_reporte_comision[0].CUP}<br>

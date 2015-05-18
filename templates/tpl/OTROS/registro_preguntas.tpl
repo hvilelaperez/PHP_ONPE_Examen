@@ -1,8 +1,8 @@
 <div class="wrap_contenido">
-	Pregunta: <input id="txtNuevaPregunta" type="text" maxlength="800"><button class="button1" onclick="RegistrarPregunta()">Registrar</button>
+	Pregunta: <input id="txtNuevaPregunta" type="text" maxlength="800" style="width:500px;"><button class="button1" onclick="RegistrarPregunta()">Registrar</button>
 	<br>
 	<div id="dvPreguntasDetalle">
-		<table id="tblPreguntas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%">
+		<table id="tblPreguntas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="90%" style="width:740px">
 		<tr bgcolor="#5677A0">  
 			<td width="5%"  class="td-subinterio-chico "><label >Nro</label></td>
 			<td width="65%"  class="td-subinterio-chico "><label >PREGUNTA</label></td>

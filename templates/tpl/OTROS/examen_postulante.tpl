@@ -133,7 +133,7 @@ function Anterior() {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
 					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
-																																																															location.href="/EXAMEN2015/";
+					location.href="/EXAMEN2015";
 			   }
             }
     });
@@ -178,7 +178,7 @@ function Siguiente() {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
 					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
-																																																															location.href="/EXAMEN2015/";
+					location.href="/EXAMEN2015";
 			   }
             }
     });

@@ -1,5 +1,5 @@
 {include file="include_html_menu.tpl"}
-<div id="imprimelo">
+<div id="imprimelo" style="width:100px; float:left">
 	<div id="dvDetallePrincipal">
 
 	</div>
