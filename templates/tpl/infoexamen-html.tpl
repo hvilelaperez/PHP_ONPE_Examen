@@ -67,7 +67,7 @@
 
 					<tr>
                         <td class="td-subinterio-Tb ">11</td>
-                        <td class="td-interio-left-min ">Usted encontrará una página de BIENVENIDA, en donde se le indicará los pasos a seguir antes de iniciar su examen de Conocimientos, esta página se abrirá de 10:30 hrs. a 11:00 hrs</td>
+                        <td class="td-interio-left-min ">Usted encontrará un botón "Instrucciones del Examen", en donde se le indicará los pasos a seguir antes de iniciar su examen de Conocimientos, esta página se abrirá de 10:30 hrs. a 11:00 hrs</td>
                     </tr>
 					
 					<tr>
@@ -77,12 +77,12 @@
 					
 					<tr>
                         <td class="td-subinterio-Tb ">13</td>
-                        <td class="td-interio-left-min ">Deberá portar consigo su N° de DNI, CUP y su Clave secreta “Llave de puerta”, que le fue entregada en la ORC que presentó su Hoja de Vida documentada.</td>
+                        <td class="td-interio-left-min ">Deberá portar consigo su N° de DNI, CUP, Grupo de Votación y su Clave secreta “Llave de puerta”, que le fue entregada en la ORC que presentó su Hoja de Vida documentada.</td>
                     </tr>
 					
 					<tr>
                         <td class="td-subinterio-Tb ">14</td>
-                        <td class="td-interio-left-min ">Encontrará cuatro (04) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar GUARDAR y SUBIR, antes de cambiar de página.</td>
+                        <td class="td-interio-left-min ">Encontrará cuatro (04) preguntas por página, cambie de página una vez que tenga las respuestas completas y las haya marcado, presionar SIGUIENTE o ANTERIOR, antes de cambiar de página. Si quiere finalizar el examen presione botón TERMINAR EXAMEN. Cabe indicar que el sistema va guardando la información registrada.</td>
                     </tr>
 
 					<tr>

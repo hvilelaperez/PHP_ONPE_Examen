@@ -342,16 +342,17 @@ class UsuarioSistema extends core {
    
    public function ValidarUsuarioActivo($params)
    {
-
+	  $hdnPos = $params["hdnPos"];
       $arrcookie = split("=", $_SERVER["HTTP_COOKIE"]);
       $ses_id    = $arrcookie[1];
+
+      $sqlPostulante = "SELECT IDUSUARIO FROM POSTULANTE WHERE IDPOSREG = ".$hdnPos." ";
+      $rsPostulante  = $this->getDb()->Execute($sqlPostulante);
+      $postulante[ ] = $rsPostulante->fields;
       
       //echo 'Archivo ' .$ses_id ." ".  $rutatmp."tmponpe2015.xml";
       // Ahora se debera buscar en la base de datos, si no lo encuentra se debera desactivar todos los registros        
-      $sqlUsuarioSession = "Select idusuario, sessiononpe 
-                                                        from Usuario_Conecta 
-                                                        where activo = 1
-                                                        and sessiononpe = '" . $ses_id . "'";
+      $sqlUsuarioSession = "Select idusuario, sessiononpe from Usuario_Conecta where activo = 1 and sessiononpe = '".$ses_id."' and idusuario = " . $postulante[0]["IDUSUARIO"] . " ";
       //echo $sqlUsuarioSession;    
       $rsUsuarioSession  = $this->getDb()->Execute($sqlUsuarioSession);
       

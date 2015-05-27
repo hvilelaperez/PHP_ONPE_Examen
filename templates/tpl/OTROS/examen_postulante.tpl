@@ -120,7 +120,7 @@ function Anterior() {
   
   document.getElementById("btnAnterior").disabled= true;
   
-  	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
+	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo&hdnPos="+$("#hdnPos").val();
 
 	$.ajax({
             type: "POST",
@@ -132,24 +132,28 @@ function Anterior() {
             success: function(data, textStatus) {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
-					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
-					location.href="/EXAMEN2015";
+					alert("El sistema ha detectado duplicidad del usuario en otro terminal. ");
+					location.href="/EXAMEN2015";return;
+			   }
+			   else
+			   {
+			      if (indiceBloque != 1)
+				  {
+
+					getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
+					  '&tipoProc=OTROS&NombreBoton=Anterior&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+					
+					indiceBloque--;
+				  }
 			   }
             }
     });
 
-  if (indiceBloque != 1)
-  {
 
-	getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
-	  '&tipoProc=OTROS&NombreBoton=Anterior&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
-	
-	indiceBloque--;
-  }
   
   document.getElementById("btnAnterior").disabled= false;
 
@@ -165,7 +169,7 @@ function Siguiente() {
 
   document.getElementById("btnSiguiente").disabled= true;
   
-	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
+	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo&hdnPos="+$("#hdnPos").val();
 
 	$.ajax({
             type: "POST",
@@ -175,27 +179,28 @@ function Siguiente() {
             async:false,
 			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
-                if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
+               if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
 					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
-					location.href="/EXAMEN2015";
+					location.href="/EXAMEN2015";return;
+			   }
+			   else
+			   {
+				  if (indiceBloque != 13)
+				  {
+					getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
+					  '&tipoProc=OTROS&NombreBoton=Siguiente&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+					
+					indiceBloque++;
+
+				  }			   
 			   }
             }
     });
-  
-  
-  if (indiceBloque != 13)
-  {
-	getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
-	  '&tipoProc=OTROS&NombreBoton=Siguiente&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
-	
-    indiceBloque++;
-
-  }
   
   document.getElementById("btnSiguiente").disabled= false;
 
