@@ -1,4 +1,4 @@
-﻿var marcap = '';
+var marcap = '';
 var capaActiva = null;
 
 function abreCapa ( link ) {

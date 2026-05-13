@@ -1,4 +1,4 @@
-	<table id="tblRespuestas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="50%" style="width:740px">
+	<table id="tblRespuestas" border="0" cellpadding="0" cellspacing="0" align="center" id="resulUbigeo_table" width="50%">
 	<tr bgcolor="#5677A0">  
 		<td width="5%" class="td-subinterio-chico "><label >Nro</label></td>
 		<td width="65%" class="td-subinterio-chico "><label >RESPUESTA</label></td>
@@ -12,7 +12,7 @@
 		<tr>
 			<td class="td-interio-Tb">{$nro}</td>
 			<td class="td-interio-Tb"><input id="txtRespuesta" type="text" class="txtRespuesta" maxlength="100" style="width:340px;" value="{$item.NOMBRERESPUESTA}"></td>
-			<td class="td-interio-Tb"><input id="txtOrden" type="text" class="txtOrden camponumerico" style="width:30px;" value="{$item.NUMEROORDENRESPUESTA}"></td>
+			<td class="td-interio-Tb"><input id="txtOrden" type="text" class="txtOrden" style="width:30px;" value="{$item.NUMEROORDENRESPUESTA}"></td>
 			<td class="td-interio-Tb"><input id="chkCorrecta" type="checkbox" class="chkCorrecta" {if $item.RESPUESTACORRECTA eq 1}checked{/if}></td>
 			<td class="td-interio-Tb"><button id="btnactualizar_{$item.IDOPCREG}" class="btnactualizar button1">Actualizar</button></td>
 			<td class="td-interio-Tb"><button id="btneliminar_{$item.IDOPCREG}" class="btneliminar button1">Eliminar</button></td>
@@ -34,36 +34,26 @@
 			var respuesta = $(this).parent().parent().find(".txtRespuesta").val();
 			respuesta = respuesta.replace(" ","$");
 			
+			//alert($("#hdnmsg").val());
+			//alert("ValidarUnaRespuestaCorrecta "+ValidarUnaRespuestaCorrecta());
+			//if (ValidarUnaRespuestaCorrecta()==1) alert("si");
+			//return;
 			ValidarUnaRespuestaCorrecta();
 			
 			if (($("#hdnmsg").val()==1) && (CantidadCheckMarcados()>1))
-			{
 				alert("Solo una respuesta de la pregunta es considerada correcta");
-				return;
-			}
-				
-			if (numeroordenrespuesta=="")
+			else
 			{
-				alert("Por favor ingrese el orden de la respuesta");
-				return;
-			}
-			
-			if (parseInt(numeroordenrespuesta)<=0)
-			{
-				alert("El orden de la pregunta debe ser un valor mayor que cero");
-				return;
-			}
+				if (confirm("Confirmar en actualizar la respuesta.")) {
 				
-			if (confirm("Confirmar en actualizar la respuesta.")) {
-			
-				getPageWeb ( '', 'OpcionesRpta', 'actualizarRespuesta', '', '&tipoProc=OTROS&idrespuesta='+idrespuesta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta+'&idpregunta='+idpregunta);
-				getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
-				$("#txtNuevaRespuesta").val("");
-				$("#txtNuevaOrden").val("");
-				$("#chkNuevaRespuestaCorrecta").attr("checked",false);
-				$("#txtNuevaRespuesta").focus;
-			}
-			 
+					getPageWeb ( '', 'OpcionesRpta', 'actualizarRespuesta', '', '&tipoProc=OTROS&idrespuesta='+idrespuesta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta+'&idpregunta='+idpregunta);
+					getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
+					$("#txtNuevaRespuesta").val("");
+					$("#txtNuevaOrden").val("");
+					$("#chkNuevaRespuestaCorrecta").attr("checked",false);
+					$("#txtNuevaRespuesta").focus;
+				}
+			} 
 		});
 		
 		function ValidarUnaRespuestaCorrecta() {
@@ -76,12 +66,13 @@
 				cache: false,
 				data: 	datax,
 				async: false,
-				error: function() { alert( "Servicio de red no disponible." );  },
 				success: function(data, textStatus) {
 					if (data.split("_")[1] == "S")
 					{
-
+						//resultado = true;
+						//alert("entro a true");
 						$("#hdnmsg").val(1);
+						//return 1;
 					}
 					else $("#hdnmsg").val(2);
 					
@@ -127,27 +118,10 @@
 				return;
 			}
 			
-			if ($("#txtNuevaOrden").val()=="")
-			{
-				alert("Por favor ingrese el orden de la respuesta");
-				return;
-			}
-			
-			if (parseInt($("#txtNuevaOrden").val())<=0)
-			{
-				alert("El orden de la pregunta debe ser un valor mayor que cero");
-				return;
-			}
-			
-			
-			if ({$_respuestas|count}==4)
-			{
-				alert("Solo puede registrarse hasta 4 respuestas");
-				return;
-			}
-			
 			ValidarUnaRespuestaCorrecta();
 			var CantidadCheckNuevaMarcado = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;;
+			//alert($("#hdnmsg").val()+' '+(CantidadCheckMarcados()+CantidadCheckNuevaMarcado));
+			//alert(CantidadCheckMarcados()+' '+CantidadCheckNuevaMarcado);
 			if (($("#hdnmsg").val()==1) && ((CantidadCheckMarcados()+CantidadCheckNuevaMarcado)>1))
 				alert("Solo una respuesta de la pregunta es considerada correcta");
 			else
@@ -159,6 +133,7 @@
 					var numeroordenrespuesta = $("#txtNuevaOrden").val();
 					var respuestacorrecta = ($("#chkNuevaRespuestaCorrecta").is(':checked'))?1:0;
 				
+					
 					getPageWeb ( '', 'OpcionesRpta', 'registrarRespuesta', '', '&tipoProc=OTROS&idpregunta='+idpregunta+'&respuesta='+respuesta+'&numeroordenrespuesta='+numeroordenrespuesta+'&respuestacorrecta='+respuestacorrecta);
 					getPageWeb ( '', 'OpcionesRpta', 'getRespuestasxPreguntaDetalle', 'dvRespuestasDetalle', '&tipoProc=OTROS&idpregunta='+$("#cdgoPregunta").val());
 					$("#txtNuevaRespuesta").val("");
@@ -168,25 +143,5 @@
 				}
 			}
 		}
-
-	$(".camponumerico").keydown(function (e) {
-		// Allow: backspace, delete, tab, escape, enter, delete
-		if ($.inArray(e.keyCode, [8, 9, 27, 13, 110, 46]) !== -1 ||
-			 // Allow: Ctrl+A, Command+A
-			(e.keyCode == 65 && ( e.ctrlKey === true || e.metaKey === true ) ) || 
-			// Allow: Ctrl+C
-			(e.keyCode == 67 && e.ctrlKey === true) || 
-			// Allow: Ctrl+V
-			(e.keyCode == 86 && e.ctrlKey === true) || 			
-			 // Allow: home, end, left, right, down, up
-			(e.keyCode >= 35 && e.keyCode <= 40)) {
-				 // let it happen, don't do anything
-				 return;
-		}
-		// Ensure that it is a number and stop the keypress
-		if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
-			e.preventDefault();
-		}
-	});
 		
 	</script>

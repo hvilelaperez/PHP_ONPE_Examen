@@ -22,9 +22,9 @@ class OpcionesRpta extends core
 		$this->ActualizarCantidadOpcionesxPregunta($idpregunta);
 	}
 
-	public function ActualizarCantidadOpcionesxPregunta($idpregunta) {
+	public function ActualizarCantidadOpcionesxPregunta($idPregunta) {
 		//Actualizar cantidad de opciones por pregunta
-		$sqlUpdate = "UPDATE PREGUNTAS SET CANTIDADOPCIONES = (SELECT COUNT(*) FROM OPCIONESRPTA WHERE IDPREREG=".$idpregunta." AND ACTIVO=1) WHERE idPreReg = ".$idpregunta;
+		$sqlUpdate = "UPDATE PREGUNTAS SET CANTIDADOPCIONES = (SELECT COUNT(*) FROM PREGUNTAS WHERE IDPREREG=".$idpregunta." AND ACTIVO=1) WHERE idPreReg = ".$idpregunta;
 		$this->getDb()->Execute($sqlUpdate);
 	}
 	
@@ -94,9 +94,6 @@ class OpcionesRpta extends core
 
 		
 		$idpregunta = $params["idpregunta"];
-		
-		
-		
 		//if ($idpregunta!="") {
 		$sqlRespuestas =
 			"SELECT IDOPCREG, IDPREREG, NUMEROORDENRESPUESTA, NOMBRERESPUESTA, IDEXATIPO, ACTIVO, RESPUESTACORRECTA 
@@ -112,7 +109,7 @@ class OpcionesRpta extends core
 		}
 		//}
 		$this->getSmarty()->assign( "_respuestas", $resultRespuestas);
-				
+		
 		$retorna = $this->getSmarty()->fetch( "OTROS/registro_respuestas_detalle.tpl", $cache_id );
 		echo $retorna;
 	}

@@ -11,7 +11,6 @@
 		<tr bgcolor="#5677A0">  
 			<td width="5%" class="td-subinterio-chico "><label >DNI</label></td>
 			<td width="5%" class="td-subinterio-chico "><label >CUP</label></td>
-			<td width="5%" class="td-subinterio-chico "><label >GRUPO VOTACION</label></td>
 			<td width="40%" class="td-subinterio-chico "><label >POSTULANTE</label></td>
 			<td width="15%" class="td-subinterio-chico "><label >NOTA</label></td>
 			<td width="10%" class="td-subinterio-chico "><label >ESTADO</label></td>
@@ -21,7 +20,6 @@
 		<tr>
 			<td class="td-interio-Tb"><label > {$item.DNI} </label></td>
 			<td class="td-interio-Tb"><label > {$item.CUP} </label></td>
-			<td class="td-interio-Tb"><label > {$item.GRUPOVOTACION} </label></td>
 			<td class="td-interio-Tb"><label > {$item.NOMBRE} {{$item.APELLIDO}} </label></td>
 			<td class="td-interio-Tb"><label > {$item.TOTALPUNTOS} </label></td>
 			<td class="td-interio-Tb"><label > {$item.ESTADO} </label></td>

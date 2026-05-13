@@ -113,8 +113,8 @@ class ExamenPostulante extends core
 
 	public function TerminarExamenPostulante($params) {
 	
-		/*$objUsuarioSistema = new UsuarioSistema();
-		if ($objUsuarioSistema->ValidarFechaHoraCierreExamen()) return;*/
+		$objUsuarioSistema = new UsuarioSistema();
+		if ($objUsuarioSistema->ValidarFechaHoraCierreExamen()) return;
 	
 		$NombreBoton = $params["NombreBoton"];
 		$hdnBloquePregunta = $params["hdnBloquePregunta"];
@@ -148,12 +148,12 @@ class ExamenPostulante extends core
 	public function getReporteNotasExamen($params) {
 	
 		$sqlReporteNotasExamen =
-		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.grupovotacion, PosUsuario.nombre,  
+		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.nombre,  
             PosUsuario.apellido, sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
                                           Then 0 Else 2 End) as TotalPuntos,
 					  case When 
 							sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
-							  Then 0 Else 2 End) >= "._MINIMO_NOTA_APROBATORIA." Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
+							  Then 0 Else 2 End) >= 52 Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
 				  from examenpostulante ExaPostulan
 			inner join (select pgtas.idexatipo, pgtas.idprereg, Rptas.idOpcReg,
 							   rptas.numeroordenrespuesta, rptas.respuestacorrecta 
@@ -162,7 +162,7 @@ class ExamenPostulante extends core
 							on pgtas.idprereg=rptas.idprereg) PgtasRptas 
 					on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
 					and ExaPostulan.idprereg = PgtasRptas.idprereg
-			inner join (select usuario.dni, usuario.cup, usuario.grupovotacion, postulan.nombre, postulan.apellido, 
+			inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
 							   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
 							   postulan.idexatipo, usuario.tipousuario
 						  from usuario_sistema Usuario 
@@ -170,12 +170,12 @@ class ExamenPostulante extends core
 							on Postulan.idUsuario= usuario.idusuario ) PosUsuario
 					on PosUsuario.idposreg = ExaPostulan.idposreg
 			Where  PgtasRptas.respuestacorrecta = 1 
-			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, PosUsuario.grupovotacion, 
+			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, 
 					 PosUsuario.nombre, PosUsuario.apellido	";
 		if ($params["estado"]=="APROBADO")
-			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>="._MINIMO_NOTA_APROBATORIA." ";
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>=52 ";
 		elseif ($params["estado"]=="DESAPROBADO")
-			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<"._MINIMO_NOTA_APROBATORIA." ";
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<52 ";
 			
 			$rsReporteNotasExamen = $this->getDb()->Execute($sqlReporteNotasExamen);
 			while (!$rsReporteNotasExamen->EOF) {
@@ -195,12 +195,12 @@ class ExamenPostulante extends core
 	public function getReporteNotasExamenExcel($estado) {
 	
 		$sqlReporteNotasExamen =
-		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.grupovotacion, PosUsuario.nombre,  
+		    "Select ExaPostulan.idposreg,PosUsuario.dni, PosUsuario.cup, PosUsuario.nombre,  
             PosUsuario.apellido, sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
                                           Then 0 Else 2 End) as TotalPuntos,
 					  case When 
 							sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg 
-							  Then 0 Else 2 End) >= "._MINIMO_NOTA_APROBATORIA." Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
+							  Then 0 Else 2 End) >= 52 Then 'Aprobado' Else 'Desaprobado' End as Estado                                          
 				  from examenpostulante ExaPostulan
 			inner join (select pgtas.idexatipo, pgtas.idprereg, Rptas.idOpcReg,
 							   rptas.numeroordenrespuesta, rptas.respuestacorrecta 
@@ -209,7 +209,7 @@ class ExamenPostulante extends core
 							on pgtas.idprereg=rptas.idprereg) PgtasRptas 
 					on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
 					and ExaPostulan.idprereg = PgtasRptas.idprereg
-			inner join (select usuario.dni, usuario.cup, usuario.grupovotacion, postulan.nombre, postulan.apellido, 
+			inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
 							   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
 							   postulan.idexatipo, usuario.tipousuario
 						  from usuario_sistema Usuario 
@@ -217,13 +217,13 @@ class ExamenPostulante extends core
 							on Postulan.idUsuario= usuario.idusuario ) PosUsuario
 					on PosUsuario.idposreg = ExaPostulan.idposreg
 			Where  PgtasRptas.respuestacorrecta = 1 
-			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, PosUsuario.grupovotacion, 
+			Group by ExaPostulan.idposreg, PosUsuario.dni, PosUsuario.cup, 
 					 PosUsuario.nombre, PosUsuario.apellido
 		";
 		if ($estado=="APROBADO")
-			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>="._MINIMO_NOTA_APROBATORIA." ";
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)>=52 ";
 		elseif ($estado=="DESAPROBADO")
-			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<"._MINIMO_NOTA_APROBATORIA." ";
+			$sqlReporteNotasExamen .= "having sum(Case When PgtasRptas.idOpcReg<>ExaPostulan.idOpcReg Then 0 Else 2 End)<52 ";
 			
 			$rsReporteNotasExamen = $this->getDb()->Execute($sqlReporteNotasExamen);
 			while (!$rsReporteNotasExamen->EOF) {
@@ -243,7 +243,6 @@ class ExamenPostulante extends core
         PosUsuario.cup,
         PosUsuario.Apellido,
         PosUsuario.nombre,
-	PosUsuario.grupovotacion,
         /*PgtasRptas.ordenpregunta as OrdenRealPregunta,*/
         ExaPostulan.ordenpregunta as OrdenPostuPregunta, 
         PgtasRptas.NombrePregunta as TextoPregunta,
@@ -275,7 +274,7 @@ class ExamenPostulante extends core
 									  ) PgtasRptas 
 							  on ExaPostulan.idexatipo = PgtasRptas.idexatipo 
 							  and ExaPostulan.idprereg = PgtasRptas.idprereg
-		inner join (select usuario.dni, usuario.cup, usuario.grupovotacion, postulan.nombre, postulan.apellido, 
+		inner join (select usuario.dni, usuario.cup, postulan.nombre, postulan.apellido, 
 						   postulan.cierreexamen, postulan.idposreg,usuario.idusuario, 
 						   postulan.idexatipo, usuario.tipousuario
 					  from usuario_sistema Usuario 

@@ -7,7 +7,7 @@ class UsuarioSistema extends core {
 
 	public function Loguear($params) {
 		
-		if ($params["dni"] == _USUARIO_ADM)
+		if ($params["dni"] == "adm")
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
@@ -15,9 +15,8 @@ class UsuarioSistema extends core {
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
-			WHERE GRUPOVOTACION ='".$params["grupovotacion"]."' AND Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
-
-			
+			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+		
 		$rsUsuario = $this->getDb()->Execute($sql);
 
 		/*if ($rsUsuario->RecordCount()==0)
@@ -191,7 +190,7 @@ class UsuarioSistema extends core {
 			return;
 	   }
 	
-		if ($params["dni"] == _USUARIO_ADM)
+		if ($params["dni"] == "adm")
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			WHERE Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
@@ -199,7 +198,7 @@ class UsuarioSistema extends core {
 			$sql = "SELECT * 
 			FROM Usuario_Sistema U
 			LEFT JOIN Postulante P ON U.IDUSUARIO = P.IDUSUARIO 
-			WHERE GRUPOVOTACION='".$params["grupovotacion"]."' AND Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
+			WHERE Cup='".$params["cup"]."' AND Dni='".$params["dni"]."' AND PassUsuario='".$params["contrasena"]."'";
 			
 		
 		$rsUsuario = $this->getDb()->Execute($sql);
@@ -212,23 +211,19 @@ class UsuarioSistema extends core {
 			return;
 		}
 
-		//Validacion para usuario disntinto de administrado
-		if ($params["dni"]!=_USUARIO_ADM)
-		{
-			//ValidarFechaHoraCierreExamen
-			$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
-			$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
+		//ValidarFechaHoraCierreExamen
+		$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
+		$dfechaLimiteHoraExamen   = strtotime(_FECHA_LIMITE_EXAMEN." "._HORA_LIMITE_EXAMEN);
 
-			if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
-			{
-				$examen_cerrado = "S";
-				echo "examencerrado_".$examen_cerrado;
-				return;
-			}
+		if($dFechaHoraServidor >= $dfechaLimiteHoraExamen)
+		{
+			$examen_cerrado = "S";
+			echo "examencerrado_".$examen_cerrado;
+			return;
 		}
-		
+
 		//Validacion para usuario disntinto de administrado
-		if ($params["dni"]!=_USUARIO_ADM)
+		if ($params["dni"]!="adm")
 		{
 			//ValidarExamenIniciado
 			$dFechaHoraServidor = strtotime(date("Y/m/d G:i:s"));
@@ -258,7 +253,7 @@ class UsuarioSistema extends core {
 		}
 		
 		// Se valida conexiones si es diferente de adm
-		if ($params["dni"] != _USUARIO_ADM)
+		if ($params["dni"] != "adm")
 			$this->ValidarUsuarioBaseDatos($params, $usuario);
 		
 	}
@@ -342,17 +337,16 @@ class UsuarioSistema extends core {
    
    public function ValidarUsuarioActivo($params)
    {
-	  $hdnPos = $params["hdnPos"];
+
       $arrcookie = split("=", $_SERVER["HTTP_COOKIE"]);
       $ses_id    = $arrcookie[1];
-
-      $sqlPostulante = "SELECT IDUSUARIO FROM POSTULANTE WHERE IDPOSREG = ".$hdnPos." ";
-      $rsPostulante  = $this->getDb()->Execute($sqlPostulante);
-      $postulante[ ] = $rsPostulante->fields;
       
       //echo 'Archivo ' .$ses_id ." ".  $rutatmp."tmponpe2015.xml";
       // Ahora se debera buscar en la base de datos, si no lo encuentra se debera desactivar todos los registros        
-      $sqlUsuarioSession = "Select idusuario, sessiononpe from Usuario_Conecta where activo = 1 and sessiononpe = '".$ses_id."' and idusuario = " . $postulante[0]["IDUSUARIO"] . " ";
+      $sqlUsuarioSession = "Select idusuario, sessiononpe 
+                                                        from Usuario_Conecta 
+                                                        where activo = 1
+                                                        and sessiononpe = '" . $ses_id . "'";
       //echo $sqlUsuarioSession;    
       $rsUsuarioSession  = $this->getDb()->Execute($sqlUsuarioSession);
       

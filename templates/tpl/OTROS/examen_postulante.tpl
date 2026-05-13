@@ -19,15 +19,14 @@ El examen no ha iniciado.
 		<div id="dvBloque{$bloquepregunta}">
 			<div id="container">
 				<h8>El examen terminará en:</h8>
-				<h9><p id="time2" class="time"></p></h9>
+				<h9><p id="time3" class="time"></p></h9>
 			</div>
-			{*
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 			{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
-			*}
+			
 			<script type="text/javascript">
-					$("#time2").countdown({
-						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>min(s)</span> %s <span class='cd-time'>seg</span>",
+					$("#time3").countdown({
+						htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
 						date: "{$fechaHoraCierre}",
 						yearsAndMonths: true,
 						
@@ -40,25 +39,13 @@ El examen no ha iniciado.
 						},
 						hoursOnly: false,
 						onComplete: function( event ) {
-							$("#container").hide();
-								var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-											  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-											  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-											  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-											  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
-
-								$.ajax({
-											type: "POST",
-											url: "ajax.php",
-											cache: false,
-											data: 	datax,
-											async: false,
-											error: function() { alert( "Servicio de red no disponible." );  },
-											success: function(data, textStatus) {
-												alert("El tiempo de resolver el examen se ha terminado.");
-												location.href="/EXAMEN2015";
-											}
-										});
+							//$("#container").hide();
+							getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+							  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+							  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+							  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+							  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+							  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
 						},
 						leadingZero: true
 					});
@@ -95,15 +82,15 @@ El examen no ha iniciado.
 			{/for}
 			
 			{if $bloquepregunta neq 1}
-			<button id="btnAnterior" onclick="Anterior()" class="button"> &larr; Anterior </button>
+			<button onclick="Anterior()" class="button"> &larr; Anterior </button>
 			{/if}
 			{if $bloquepregunta neq 13}
-			<button id="btnSiguiente" onclick="Siguiente()" class="button"> Siguiente &rarr; </button>
+			<button onclick="Siguiente()" class="button"> Siguiente &rarr; </button>
 			{/if}
 			<br>
 			<button onclick="TerminarExamen()" class="button"> Terminar Examen </button>
 			<br>
-			<h8>Página: {$bloquepregunta} de 13</h8>
+			<h8>Página: {$bloquepregunta}</h8>
 		</div>
 		  
 <script>
@@ -118,9 +105,7 @@ function Anterior() {
 	return;
   }
   
-  document.getElementById("btnAnterior").disabled= true;
-  
-	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo&hdnPos="+$("#hdnPos").val();
+  	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
 
 	$.ajax({
             type: "POST",
@@ -128,35 +113,27 @@ function Anterior() {
             cache: false,
             data: datax,
             async:false,
-			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
                 if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
-					alert("El sistema ha detectado duplicidad del usuario en otro terminal. ");
-					location.href="/EXAMEN2015";return;
-			   }
-			   else
-			   {
-			      if (indiceBloque != 1)
-				  {
-
-					getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
-					  '&tipoProc=OTROS&NombreBoton=Anterior&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
-					
-					indiceBloque--;
-				  }
+					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
+																																																															location.href="/EXAMEN2015/";
 			   }
             }
     });
 
+  if (indiceBloque != 1)
+  {
 
-  
-  document.getElementById("btnAnterior").disabled= false;
-
+	getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
+	  '&tipoProc=OTROS&NombreBoton=Anterior&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+	
+	indiceBloque--;
+  }
 }
 
 function Siguiente() {
@@ -167,9 +144,7 @@ function Siguiente() {
 	return;
   }
 
-  document.getElementById("btnSiguiente").disabled= true;
-  
-	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo&hdnPos="+$("#hdnPos").val();
+	var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarUsuarioActivo";
 
 	$.ajax({
             type: "POST",
@@ -177,33 +152,28 @@ function Siguiente() {
             cache: false,
             data: datax,
             async:false,
-			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
-               if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
+                if ((data.split("_")[0] == "sessionactiva") && (data.split("_")[1] == "N"))
 			   {
 					alert("El sistema a detectado duplicidad del usuario en otro terminal. ");
-					location.href="/EXAMEN2015";return;
-			   }
-			   else
-			   {
-				  if (indiceBloque != 13)
-				  {
-					getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
-					  '&tipoProc=OTROS&NombreBoton=Siguiente&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
-					
-					indiceBloque++;
-
-				  }			   
+																																																															location.href="/EXAMEN2015/";
 			   }
             }
     });
   
-  document.getElementById("btnSiguiente").disabled= false;
+  
+  if (indiceBloque != 13)
+  {
+	getPageWeb ( '', 'ExamenPostulante', 'GrabarExamenPostulante', 'dvDetalle', 
+	  '&tipoProc=OTROS&NombreBoton=Siguiente&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+	  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+	  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+	  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+	  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());
+	
+    indiceBloque++;
 
+  }
 }
 
 function TerminarExamen() {
@@ -213,31 +183,33 @@ function TerminarExamen() {
 	alert("Por favor, debe terminar de responder las preguntas en la pantalla.");
 	return;
   }
+
+var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+			  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+			  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+			  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+			  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
+
+$.ajax({
+            type: "POST",
+            url: "ajax.php",
+            cache: false,
+            data: 	datax,
+			async: false,
+            success: function(data, textStatus) {
+				alert("Se agradece por su participación");
+				location.href="/EXAMEN2015";
+            }
+        });
+
   
-  if (confirm("Desea terminar el examen")) {
+   /*getPageWeb ( '', 'ExamenPostulante', 'TerminarExamenPostulante', 'dvDetalle', 
+  '&tipoProc=OTROS&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
+  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
+  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
+  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
+  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val());*/
 
-		var datax =  '&tipoProc=OTROS&_clase=ExamenPostulante&_accion=TerminarExamenPostulante&NombreBoton=&hdnPos='+$("#hdnPos").val()+'&hdnBloquePregunta='+$("#hdnBloquePregunta").val()+
-					  '&hdnPreg1='+$("#hdnPreg1").val()+'&rbtn1='+$("input[name='rbtn1']:checked").val()+
-					  '&hdnPreg2='+$("#hdnPreg2").val()+'&rbtn2='+$("input[name='rbtn2']:checked").val()+
-					  '&hdnPreg3='+$("#hdnPreg3").val()+'&rbtn3='+$("input[name='rbtn3']:checked").val()+
-					  '&hdnPreg4='+$("#hdnPreg4").val()+'&rbtn4='+$("input[name='rbtn4']:checked").val();
-
-		$.ajax({
-					type: "POST",
-					url: "ajax.php",
-					cache: false,
-					data: 	datax,
-					async: false,
-					error: function() { alert( "Servicio de red no disponible." );  },
-					success: function(data, textStatus) {
-						alert("Se agradece por su participación");
-						location.href="/EXAMEN2015";
-					}
-				});
-
- 
-  }
-  
 }
 
 function ValidarIngresoRadioButton()

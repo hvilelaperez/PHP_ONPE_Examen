@@ -261,4 +261,3 @@ function cambiarClase(clase_identificador, identificador, clase_estilo)
     $("." + clase_identificador).removeClass(clase_estilo);
     $("#" + identificador).addClass(clase_estilo);
 }
-

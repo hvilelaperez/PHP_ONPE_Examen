@@ -9,26 +9,12 @@
                 <div style="clear:both"></div>
                 <div class="contTitElecc">
 					<div id="dvDetalle">
+						
 						    <div class="dvLogueocss">
 								<div id="dvLogueo">
-									<table id="tblLogueo" border="0" cellspacing="0" cellpadding="0">
-									<tr>
-										<td><h7>DNI:</h7></td><td><input id="txtDni" type=text value="" maxlength="8" class="camponumerico" style="width:70px"></td>
-									</tr>
-									<tr><td colspan="2">&nbsp;</td></tr>
-									<tr>
-										<td><h7>Password: </h7></td><td><input id="txtContrasena" type="password" value="" style="width:70px" maxlength="10"></td>
-									</tr>
-									<tr><td colspan="2">&nbsp;</td></tr>
-									<tr>
-										<td><h7>CUP:</h7></td><td><input id="txtCup" type="text" value="" maxlength="6" class="camponumerico" style="width:70px"></td>
-									</tr>
-									<tr><td colspan="2">&nbsp;</td></tr>
-									<tr>
-										<td><h7>Grupo de Votación: </h7></td><td><input id="txtGrupoVotacion" type="text" value="" maxlength="6" class="camponumerico" style="width:70px"></td>
-									</tr>
-									<tr><td colspan="2">&nbsp;</td></tr>
-									</table>
+									<h7>DNI: </h7><input id="txtDni" type=text value="" maxlength="8"><br>
+									<h7>Contraseña: </h7><input id="txtContrasena" type="password" value=""><br>
+									<h7>CUP: </h7><input id="txtCup" type="text" value=""><br>
 									<br>
 									<img id="siimage" src="librerias/securimage/securimage_show.php?sid=0.967686291619039" alt="CAPTCHA Image" align="left" /> 
 									<a tabindex="-1" style="border-style: none;" href="#" title="Refrescar Imagen" onClick="document.getElementById('siimage').src = 'librerias/securimage/securimage_show.php?sid=' + Math.random(); this.blur(); return false">
@@ -49,17 +35,15 @@
 							<div>
 						<br>
 						<div id="container">
-							<h8 id="h8exa">El examen empezará en:</h8><br />
-							<h9 id="h9exa"><p id="time1" class="time"></p></h9>
-							<br></br>						
-						</div>
-						{*
+							<h8>El examen empezará en:</h8><br />
+							<h9><p id="time2" class="time"></p></h9>
+							<br></br>						</div>
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:" ":"T"}
 						{assign var=fechaHoraActual value=$fechaHoraActual|replace:"/":"-"}
-						*}
+						
 						<script type="text/javascript">
-								$("#time1").countdown({
-									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>min(s)</span> %s <span class='cd-time'>seg</span>",
+								$("#time2").countdown({
+									htmlTemplate: "%d <span class='cd-time'>Días</span> %h <span class='cd-time'>Horas</span> %i <span class='cd-time'>mins</span> %s <span class='cd-time'>sec</span>",
 									date: "{$fechaHoraInicial}",
 									yearsAndMonths: true,
 									
@@ -93,14 +77,13 @@
     </div>
 <script>
 
-document.getElementById("txtDni").focus();
+$("#txtDni").focus();
 
 function Loguear() {
 
 var datax =  "tipoProc=OTROS&_clase=UsuarioSistema&_accion=ValidarLogin"+
 				"&cpt="+$("#code").val()+"&cup="+document.getElementById('txtCup').value+ 
 				"&dni="+document.getElementById('txtDni').value+ 
-				"&grupovotacion="+document.getElementById('txtGrupoVotacion').value+ 
 				"&contrasena="+document.getElementById('txtContrasena').value;
 
 $.ajax({
@@ -108,62 +91,41 @@ $.ajax({
             url: "ajax.php",
             cache: false,
             data: 	datax,
-			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
 			
                 if ((data.split("_")[0] == "captchaincorrecto") && (data.split("_")[1] == "S"))
 				{
-					alert("El Captcha ingresado es incorrecto");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("El Captcha ingresado es incorrecto");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "usuariologueado") && (data.split("_")[1] == "N"))
 				{
-					alert("Datos de usuario no válido. Revisar todos sus datos ingresados.");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("Datos de usuario no válido");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "examencerrado") && (data.split("_")[1] == "S"))
 				{
-					alert("El examen se encuentra cerrado");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("El examen se encuentra cerrado");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "exameniniciado") && (data.split("_")[1] == "N"))
 				{
-					alert("El examen no ha iniciado");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("El examen no ha iniciado");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "usuarioterminoexamen") && (data.split("_")[1] == "S"))
 				{
-					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+					alert("El postulante dio por terminado el examen");reloadCaptcha();$("#code").val("");return;
 				}
 				else if ((data.split("_")[0] == "desconectausuario") && (data.split("_")[1] == "N"))
 			    {
-				    alert("El sistema a detectado otro usuario conectado. Se procedera a desconectar al usuario anterior. Ingrese nuevamente");reloadCaptcha();$("#txtContrasena").val("");$("#code").val("");return;
+				    alert("El sistema a detectado otro usuario conectado. Se procedera a desconectar al usuario anterior. Ingrese nuevamente");reloadCaptcha();$("#code").val("");return;
 			    }
 
 				
-				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&grupovotacion='+document.getElementById("txtGrupoVotacion").value+'&contrasena='+document.getElementById("txtContrasena").value);
+				getPageWeb ( '', 'UsuarioSistema', 'Loguear', 'dvDetalle', '&tipoProc=OTROS&cup='+document.getElementById("txtCup").value+'&dni='+document.getElementById("txtDni").value+'&contrasena='+document.getElementById("txtContrasena").value);
             }
         });
 
 
 }
 
-$(".camponumerico").keydown(function (e) {
-	// Allow: backspace, delete, tab, escape, enter, delete
-	if ($.inArray(e.keyCode, [8, 9, 27, 13, 110, 46]) !== -1 ||
-		 // Allow: Ctrl+A, Command+A
-		(e.keyCode == 65 && ( e.ctrlKey === true || e.metaKey === true ) ) || 
-		// Allow: Ctrl+C
-		(e.keyCode == 67 && e.ctrlKey === true) || 
-		// Allow: Ctrl+V
-		(e.keyCode == 86 && e.ctrlKey === true) || 			
-		 // Allow: home, end, left, right, down, up
-		(e.keyCode >= 35 && e.keyCode <= 40)) {
-			 // let it happen, don't do anything
-			 return;
-	}
-	// Ensure that it is a number and stop the keypress
-	if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
-		e.preventDefault();
-	}
-});
-	
 </script>
 
 </body>

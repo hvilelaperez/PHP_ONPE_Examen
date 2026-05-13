@@ -65,7 +65,6 @@ function getPageWeb(frm, clase, accion, div, params) {
             url: _URL_,
             cache: false,
             data: _values_send + '&_clase=' + clase + '&_accion=' + accion + params,
-			error: function() { alert( "Servicio de red no disponible." );  },
             success: function(data, textStatus) {
                 if (data.substr(0, 5) == '[msj]') {
                     var fin_msj = data.indexOf('[/msj]');

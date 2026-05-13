@@ -16,33 +16,6 @@ ul {
 	list-style:none;
 }
 
-#h8exa{
-  font-size: 18px;
-  font-weight: bold;
-  margin: 1px 0 0 205px;
-}
-
-#h9exa{
-  font-size: 18px;
-  font-weight: bold;
-  margin: 1px 0 0 205px;
-}
-
-
-#time1{
-  font-size: 24px;
-  font-weight: bold;
-  margin: 1px 0 0 205px;
-}
-
-#time2{
-  font-size: 24px;
-  font-weight: bold;
-  margin: 1px 0 0 205px;
-}
-
-
-
 table {
 	/*border-collapse: expression('separate', cellSpacing = '1px'); */
 	border-spacing: 1px;
@@ -213,26 +186,7 @@ td, th {
   text-align: left; 
 }
 
-table#tblLogueo { 
-  width: 100%; 
-  border-collapse: collapse; 
-}
-/* Zebra striping */
-table#tblLogueo tr:nth-of-type(odd) { 
-  background: white; 
-}
 
-table#tblLogueo td { 
-  padding: 6px; 
-  border: 0px solid #ccc; 
-  text-align: left; 
-}
-
-table#tblLogueo td { 
-  padding: 6px; 
-  border: 0px solid #ccc; 
-  text-align: left; 
-}
 
 .clear{
 	clear:both;
@@ -1010,14 +964,13 @@ table#tblLogueo td {
 	border-top: 5px solid #33B5E5;
 	border-radius: 3px;
 	box-shadow: 0px 1px 2px 0px ;
-                
+	
     font-family: Arial;
     font-size: 12px;
       padding-top: 30px;
-    text-align: center;       
+    text-align: center;	
 	rgba(0, 0, 0, 0.15);
-	margin: 20px 315px 0px;
-
+	margin: 20px auto 0px;
 }
 
 .dvLogueocss .button {
@@ -1044,7 +997,7 @@ table#tblLogueo td {
 	float:center;
 	height: 39px;
 	overflow: hidden;
-	margin: 1px 0 0 205px;
+	margin: 1px 0 0 0px;
 	padding: 3 px;
 	outline: none;
 	border: 20;
@@ -1053,7 +1006,6 @@ table#tblLogueo td {
 	color: #fff;
 	cursor: pointer;
 	width: 365px;
-
 }
 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -2437,4 +2389,5 @@ background: url("../imgs/img-fdo-celeste.gif") repeat-x scroll 0 0 transparent;
 .negrita{
    font-weight: bold;
 }
+
 
